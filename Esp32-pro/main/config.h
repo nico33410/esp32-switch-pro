@@ -51,10 +51,10 @@
 // GPIO 32→ADC1_CH4, 33→CH5, 34→CH6, 35→CH7, 36→CH0
 // ============================================================
 
-#define ADC_LX          ADC1_CHANNEL_6   // GPIO 34
-#define ADC_LY          ADC1_CHANNEL_7   // GPIO 35
-#define ADC_RX          ADC1_CHANNEL_4   // GPIO 32
-#define ADC_RY          ADC1_CHANNEL_5   // GPIO 33
+#define ADC_LX          ADC_CHANNEL_6    // GPIO 34, ADC1
+#define ADC_LY          ADC_CHANNEL_7    // GPIO 35, ADC1
+#define ADC_RX          ADC_CHANNEL_4    // GPIO 32, ADC1
+#define ADC_RY          ADC_CHANNEL_5    // GPIO 33, ADC1
 
 // Zone morte après centrage automatique au démarrage (0 = désactivée)
 #define STICK_DEADZONE  100
@@ -82,7 +82,7 @@
 // GPIO 36 = VP, entrée ADC uniquement
 // ============================================================
 
-#define ADC_BATTERY     ADC1_CHANNEL_0   // GPIO 36
+#define ADC_BATTERY     ADC_CHANNEL_0    // GPIO 36, ADC1
 
 // Pont diviseur R1=10 kΩ / R2=10 kΩ : tension GPIO = VBAT / 2.
 // Les seuils sont exprimés en mV de batterie, après conversion ADC calibrée.

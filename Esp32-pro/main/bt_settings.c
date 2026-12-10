@@ -58,9 +58,13 @@ rb_err_t settings_save(void) {
         ESP_LOGE(TAG, "NVS open failed");
         return RB_FAIL;
     }
-    nvs_set_blob(h, "cfg", &g_settings, sizeof(ProconSettings));
-    nvs_commit(h);
+    esp_err_t err = nvs_set_blob(h, "cfg", &g_settings, sizeof(ProconSettings));
+    if (err == ESP_OK) err = nvs_commit(h);
     nvs_close(h);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Settings NVS: %s", esp_err_to_name(err));
+        return RB_FAIL;
+    }
     ESP_LOGI(TAG, "Settings saved");
     return RB_OK;
 }

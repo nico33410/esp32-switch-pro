@@ -37,10 +37,10 @@ static void fill_cal(uint8_t *c, uint16_t center_x, uint16_t center_y) {
 void input_capture_stick_centers(void) {
     uint32_t lx = 0, ly = 0, rx = 0, ry = 0;
     for (int i = 0; i < STICK_CENTER_SAMPLES; i++) {
-        lx += adc1_get_raw(ADC_LX);
-        ly += adc1_get_raw(ADC_LY);
-        rx += adc1_get_raw(ADC_RX);
-        ry += adc1_get_raw(ADC_RY);
+        lx += hardware_adc_read_raw(ADC_LX);
+        ly += hardware_adc_read_raw(ADC_LY);
+        rx += hardware_adc_read_raw(ADC_RX);
+        ry += hardware_adc_read_raw(ADC_RY);
         vTaskDelay(pdMS_TO_TICKS(2));
     }
     s_lx_center = lx / STICK_CENTER_SAMPLES;
@@ -64,8 +64,14 @@ void input_center_sticks(uint16_t *lx, uint16_t *ly, uint16_t *rx, uint16_t *ry)
 
 // ── Calibration sticks ────────────────────────────────────────
 void input_calibrate_sticks(void) {
-    fill_cal(g_stick_cal.l_cal, s_lx_center, s_ly_center);
-    fill_cal(g_stick_cal.r_cal, s_rx_center, s_ry_center);
+    // La Switch reçoit les axes dans le repère recentré par input_center_sticks.
+    fill_cal(g_stick_cal.l_cal, 2048, 2048);
+    // Pour le stick droit, l'ordre est centre, excursion négative, positive.
+    uint8_t max[3];
+    memcpy(max, g_stick_cal.l_cal + 2, sizeof(max));
+    memcpy(g_stick_cal.r_cal, g_stick_cal.l_cal, 2);
+    memcpy(g_stick_cal.r_cal + 2, g_stick_cal.l_cal + 5, 6);
+    memcpy(g_stick_cal.r_cal + 8, max, sizeof(max));
     ESP_LOGI(TAG, "Stick calibration done");
 }
 

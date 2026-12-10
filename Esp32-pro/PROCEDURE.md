@@ -4,7 +4,7 @@
 
 - **VS Code** installé
 - **Extension ESP-IDF** installée (identifiant : `espressif.esp-idf-vscode-extension`)
-- **ESP-IDF v4.4.x** (ce code utilise l'API ADC legacy : `adc1_get_raw`, `adc1_config_width`)
+- **ESP-IDF v5.5.6** (API ADC oneshot)
 - **Driver USB** de votre chip UART (CP2102, CH340 ou FTDI selon votre board)
 
 ---
@@ -15,11 +15,10 @@
 2. Chercher **ESP-IDF** → installer l'extension Espressif
 3. Ouvrir la palette de commandes : `Ctrl+Shift+P`
 4. Lancer : **ESP-IDF: Configure ESP-IDF Extension**
-5. Choisir **Express** → sélectionner la version **v4.4** → laisser le chemin par défaut → cliquer **Install**
+5. Choisir **Express** → sélectionner la version **v5.5.6** (ou une révision 5.5 plus récente) → laisser le chemin par défaut → cliquer **Install**
 6. Attendre la fin de l'installation (5-15 min selon la connexion)
 
-> **Note** : une migration vers ESP-IDF v5.x nécessiterait de remplacer l'API ADC legacy
-> (`driver/adc.h`) par l'API oneshot (`esp_adc/adc_oneshot.h`).
+> Le firmware utilise l'API ADC moderne `esp_adc/adc_oneshot.h`, compatible avec ESP-IDF 5.5.
 
 ---
 
@@ -59,8 +58,8 @@ Vérifier que ces options sont activées :
 
 Si vous devez changer quelque chose, sauvegarder avec `S`.
 
-> **Alternative rapide** : supprimer le fichier `sdkconfig` existant et laisser
-> ESP-IDF en régénérer un propre après `idf.py set-target esp32`.
+> **Important après la migration depuis IDF 4.4** : supprimer le fichier `sdkconfig`
+> existant et laisser ESP-IDF 5.5 en régénérer un propre après `idf.py set-target esp32`.
 
 ---
 
@@ -108,6 +107,25 @@ idf.py -p /dev/ttyUSB0 flash  # Linux/Mac
 
 ## 7. Moniteur série (logs)
 
+### Flasher depuis des binaires sous Windows
+
+Après un build réussi, récupérer les fichiers du tableau et `build/flash_args`.
+Dans Espressif Flash Download Tool, sélectionner **ESP32**, cocher les trois
+lignes et renseigner les adresses du `flash_args` de cette compilation.
+Voici les valeurs pour la configuration du projet.
+
+| Fichier dans `build/` | Adresse |
+|---|---|
+| `bootloader/bootloader.bin` | `0x1000` |
+| `partition_table/partition-table.bin` | `0x8000` |
+| `procon.bin` | `0x10000` |
+
+Sélectionner le port COM de la carte, puis cliquer sur **Start**.
+Utiliser le mode, la fréquence et la taille de flash indiqués dans `flash_args`.
+Cette opération peut se faire sur un PC équipé uniquement de Flash Download Tool.
+
+### Lire les logs
+
 ```
 ESP-IDF: Monitor your Device
 ```
@@ -149,13 +167,44 @@ Pour reprogrammer les touches sans recompiler :
 
 1. **Éteindre** l'ESP32
 2. **Maintenir GPIO 16 à GND** (bouton ou cavalier) pendant la mise sous tension
-3. Les LEDs clignotent en alternance → mode configuration actif
+3. Après le clignotement initial, les LEDs joueur 2 et 4 clignotent ensemble
 4. Se connecter au WiFi **`ProCon-Setup`** (mot de passe par défaut : **`ChangeThis-42`**)
 5. Ouvrir **`http://192.168.4.1`** dans un navigateur
 6. Configurer le mapping, créer des profils de jeu, ou tout remettre par défaut
 7. **Redémarrer sans GPIO 16** → la manette utilise le profil actif en Bluetooth
 
 Jusqu'à **4 profils** peuvent être stockés en mémoire flash (NVS).
+
+Dans le tableau des touches, régler **Appui min. (ms)** pour chaque bouton
+physique, y compris L3 et R3, puis sauvegarder les touches. Le seuil va de
+0 à 1000 ms. À 0 ms, le bouton est traité immédiatement. Un appui interrompu
+avant le seuil est ignoré. Le turbo commence après validation de l'appui.
+
+**Éditer l’action** ouvre les réglages du bouton physique dans le profil
+sélectionné. Le mode normal utilise l’affectation du tableau. Une combinaison
+maintenue envoie ensemble les touches choisies tant que le bouton reste
+enfoncé. Le mode bascule les maintient jusqu’au prochain appui. Une séquence
+joue jusqu’à huit étapes, de 20 à 10 000 ms chacune. Les boutons **Avancer**
+et **Reculer** changent leur ordre. Une étape sans touche
+fait une pause. Le bouton **Tester** montre les étapes dans le navigateur.
+Le mode **Tout relâcher**, assignable à un autre bouton physique, annule les
+bascules et séquences en cours. Une déconnexion Bluetooth les annule aussi.
+Le seuil d’appui minimal s’applique à ces
+actions. Le turbo fonctionne en mode normal et combinaison maintenue.
+
+**Courbes gauche** et **Courbes droite** ouvrent l’aperçu des joysticks. Pour
+chacun des quatre sens, régler la zone morte et les déplacements qui
+produisent 25, 50, 75 et 100 % de la sortie avec les curseurs ou en déplaçant
+les points violets sur le rayon sélectionné. Les huit rayons du cercle aident
+à vérifier les diagonales. Le point bleu montre l’entrée centrée. Le point
+orange montre la sortie avec les réglages en cours. Laisser les sticks au
+repos au démarrage, y compris en mode configuration.
+
+La **Zone de test en direct** montre les deux sticks côte à côte, les
+boutons physiques détectés et les touches produites par le profil actif.
+Pour essayer un autre profil, l’activer d’abord. L’aperçu utilise les
+réglages sauvegardés et s’actualise par échantillons. Pour visualiser chaque
+étape d’une séquence courte, utiliser **Tester** dans l’éditeur d’action.
 
 > Changez ce mot de passe dans `main/config.h` avant une utilisation hors d'un environnement maîtrisé.
 
@@ -173,7 +222,7 @@ idf.py -p COM3 flash monitor
 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
-| `fatal error: driver/adc.h: No such file` | IDF v5.x sans compat legacy | Utiliser IDF v4.4.x ou migrer vers l'API ADC oneshot |
+| Erreur liée à `sdkconfig` après passage depuis IDF 4.4 | Ancienne configuration générée | Supprimer `sdkconfig`, exécuter `idf.py set-target esp32`, puis reconstruire |
 | `error: 'esp32' component not found` | Ancien CMakeLists | Déjà corrigé dans ce projet |
 | `Failed to connect to ESP32` | Mauvais port ou mode boot | Vérifier port, maintenir BOOT |
 | `MCP23017 timeout` | Câblage I2C ou adresse | Vérifier SDA/SCL et A0/A1/A2 → GND |

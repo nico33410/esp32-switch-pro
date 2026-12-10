@@ -18,6 +18,8 @@ idf_component_register(
         esp_netif
         esp_event
         esp_http_server
-        esp_adc_cal
+        esp_adc
+        esp_hw_support
+        esp_timer
         json
 )

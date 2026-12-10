@@ -1,6 +1,6 @@
 # ESP32 Pro Controller
 
-Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware est écrit en C pour **ESP-IDF 4.4.x** et émule une Pro Controller via Bluetooth Classic HID.
+Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware est écrit en C pour **ESP-IDF 5.5.6** et émule une Pro Controller via Bluetooth Classic HID.
 
 ## Fonctions disponibles
 

@@ -7,3 +7,4 @@ schematic/*.drl
 schematic/*.lck
 schematic/fp-info-cache
 schematic/#auto_saved_files#
+.vscode/

@@ -2,6 +2,7 @@
  * bt_core.c — Initialisation Bluetooth Classic + callbacks HID/GAP
  */
 #include "bt_types.h"
+#include "btn_mapping.h"
 
 static const char* TAG = "bt_core";
 
@@ -108,6 +109,7 @@ static void hid_cb(esp_hidd_cb_event_t ev, esp_hidd_cb_param_t* p) {
                 vTaskDelete(g_report_task);
                 g_report_task = NULL;
             }
+            mapping_reset_input_state();
 
             esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
             start_reconnect_task();
@@ -172,7 +174,7 @@ rb_err_t bt_start(void) {
     esp_hidd_qos_param_t qos = {};
     ESP_ERROR_CHECK(esp_bt_hid_device_register_app(&app, &qos, &qos));
 
-    esp_bt_dev_set_device_name("Pro Controller");
+    ESP_ERROR_CHECK(esp_bt_gap_set_device_name("Pro Controller"));
     esp_bt_gap_set_scan_mode(ESP_BT_CONNECTABLE, ESP_BT_GENERAL_DISCOVERABLE);
 
     // Attente avant de tenter la reconnexion

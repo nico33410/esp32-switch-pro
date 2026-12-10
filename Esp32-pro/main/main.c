@@ -4,7 +4,7 @@
  * Initialise le hardware, enregistre les callbacks, démarre le BT.
  * GPIO 16 actif au démarrage → mode configuration web (sans Bluetooth).
  *
- * Compatible ESP-IDF v4.4.x (API ADC legacy)
+ * Compatible ESP-IDF v5.5.x (API ADC oneshot)
  */
 #include "bt_types.h"
 #include "btn_mapping.h"
@@ -22,7 +22,6 @@ void (*g_stick_cb)(void) = NULL;
 
 // ── MCP23017 ──────────────────────────────────────────────────
 #include "driver/i2c.h"
-#include "esp_adc_cal.h"
 
 #define MCP_IODIRA  0x00
 #define MCP_IODIRB  0x01
@@ -100,6 +99,47 @@ static void leds_config_mode_blink(void *arg) {
 // ── Vibration ────────────────────────────────────────────────
 static volatile uint32_t g_vib_stop_at = 0;
 
+// ── ADC oneshot (ESP-IDF 5.x) ───────────────────────────────
+// Une seule unité ADC1 est partagée par les quatre axes et la batterie.
+static adc_oneshot_unit_handle_t s_adc_handle;
+static adc_cali_handle_t s_adc_cali_handle;
+static bool s_adc_cali_enabled;
+
+static void adc_init(void) {
+    adc_oneshot_unit_init_cfg_t unit_cfg = {
+        .unit_id = ADC_UNIT_1,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_new_unit(&unit_cfg, &s_adc_handle));
+
+    adc_oneshot_chan_cfg_t channel_cfg = {
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_12,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_LX, &channel_cfg));
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_LY, &channel_cfg));
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_RX, &channel_cfg));
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_RY, &channel_cfg));
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_BATTERY, &channel_cfg));
+
+    // Le Vref par défaut est utilisé seulement si l'eFuse de calibration est absent.
+    adc_cali_line_fitting_config_t cali_cfg = {
+        .unit_id = ADC_UNIT_1,
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_12,
+        .default_vref = 1100,
+    };
+    s_adc_cali_enabled =
+        adc_cali_create_scheme_line_fitting(&cali_cfg, &s_adc_cali_handle) == ESP_OK;
+    if (!s_adc_cali_enabled)
+        ESP_LOGW(TAG, "Calibration ADC indisponible, mesure batterie désactivée");
+}
+
+int hardware_adc_read_raw(adc_channel_t channel) {
+    int raw;
+    ESP_ERROR_CHECK(adc_oneshot_read(s_adc_handle, channel, &raw));
+    return raw;
+}
+
 static void vibration_tick(void) {
     uint32_t now = xTaskGetTickCount() * portTICK_PERIOD_MS;
     if (g_vib_stop_at && now >= g_vib_stop_at) {
@@ -120,21 +160,22 @@ void vibration_stop(void) {
 }
 
 // ── Batterie ─────────────────────────────────────────────────
-static uint32_t battery_voltage_mv(void) {
-    int raw = adc1_get_raw(ADC_BATTERY);
-    esp_adc_cal_characteristics_t chars;
-    esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_12, ADC_WIDTH_BIT_12,
-                             1100, &chars);
-    return esp_adc_cal_raw_to_voltage(raw, &chars) * BAT_DIVIDER_NUMERATOR;
-}
-
-static uint8_t battery_read(void) {
-    uint32_t mv = battery_voltage_mv();
-    if (mv >= BAT_MV_FULL) return 8;
-    if (mv >= BAT_MV_HIGH) return 6;
-    if (mv >= BAT_MV_MID)  return 4;
-    if (mv >= BAT_MV_LOW)  return 2;
-    return 1;
+static void battery_update(void) {
+    if (!s_adc_cali_enabled) return;
+    int raw;
+    int mv;
+    if (adc_oneshot_read(s_adc_handle, ADC_BATTERY, &raw) != ESP_OK ||
+        adc_cali_raw_to_voltage(s_adc_cali_handle, raw, &mv) != ESP_OK) {
+        ESP_LOGW(TAG, "Mesure batterie indisponible");
+        return;
+    }
+    mv *= BAT_DIVIDER_NUMERATOR;
+    if (mv >= BAT_MV_FULL) g_battery_level = 8;
+    else if (mv >= BAT_MV_HIGH) g_battery_level = 6;
+    else if (mv >= BAT_MV_MID) g_battery_level = 4;
+    else if (mv >= BAT_MV_LOW) g_battery_level = 2;
+    else g_battery_level = 1;
+    ESP_LOGI(TAG, "Batterie — %dmV niveau:%d/8", mv, g_battery_level);
 }
 
 // ── Callbacks hardware ────────────────────────────────────────
@@ -147,10 +188,10 @@ static void cb_buttons(void) {
 }
 
 static void cb_sticks(void) {
-    int lx = adc1_get_raw(ADC_LX);
-    int ly = adc1_get_raw(ADC_LY);
-    int rx = adc1_get_raw(ADC_RX);
-    int ry = adc1_get_raw(ADC_RY);
+    int lx = hardware_adc_read_raw(ADC_LX);
+    int ly = hardware_adc_read_raw(ADC_LY);
+    int rx = hardware_adc_read_raw(ADC_RX);
+    int ry = hardware_adc_read_raw(ADC_RY);
 
     uint16_t ulx = (uint16_t)lx;
     uint16_t uly = (uint16_t)ly;
@@ -213,20 +254,14 @@ static void hw_init(void) {
     ESP_ERROR_CHECK(gpio_config(&vib_cfg));
     gpio_set_level(PIN_VIBRATION, 0);
 
-    // ADC joysticks (API legacy v4.4)
-    adc1_config_width(ADC_WIDTH_BIT_12);
-    adc1_config_channel_atten(ADC_LX,      ADC_ATTEN_DB_12);
-    adc1_config_channel_atten(ADC_LY,      ADC_ATTEN_DB_12);
-    adc1_config_channel_atten(ADC_RX,      ADC_ATTEN_DB_12);
-    adc1_config_channel_atten(ADC_RY,      ADC_ATTEN_DB_12);
-    adc1_config_channel_atten(ADC_BATTERY, ADC_ATTEN_DB_12);
+    // ADC joysticks et batterie (API oneshot ESP-IDF 5.x)
+    adc_init();
 
     ESP_LOGI(TAG, "Sticks — LX:%d LY:%d RX:%d RY:%d",
-             adc1_get_raw(ADC_LX), adc1_get_raw(ADC_LY),
-             adc1_get_raw(ADC_RX), adc1_get_raw(ADC_RY));
+             hardware_adc_read_raw(ADC_LX), hardware_adc_read_raw(ADC_LY),
+             hardware_adc_read_raw(ADC_RX), hardware_adc_read_raw(ADC_RY));
 
-    g_battery_level = battery_read();
-    ESP_LOGI(TAG, "Batterie — %lumV niveau:%d/8", battery_voltage_mv(), g_battery_level);
+    battery_update();
 }
 
 // ── Point d'entrée ────────────────────────────────────────────
@@ -248,6 +283,7 @@ void app_main(void) {
     btn_mapping_set_phys_reader(read_phys_inputs);
     mapping_load();
 
+    input_capture_stick_centers();
     if (config_mode) {
         ESP_LOGI(TAG, "=== MODE CONFIGURATION (GPIO 16) ===");
         ESP_LOGI(TAG, "WiFi: %s / %s → http://192.168.4.1", WIFI_AP_SSID, WIFI_AP_PASS);
@@ -266,7 +302,6 @@ void app_main(void) {
 
     leds_flash(3, 120);
     settings_load();
-    input_capture_stick_centers();
     input_calibrate_sticks();
 
     g_btn_cb   = cb_buttons;
@@ -282,7 +317,6 @@ void app_main(void) {
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(30000));
-        g_battery_level = battery_read();
-        ESP_LOGI(TAG, "Batterie: %lumV niveau:%d/8", battery_voltage_mv(), g_battery_level);
+        battery_update();
     }
 }
