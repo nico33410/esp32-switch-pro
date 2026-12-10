@@ -11,7 +11,8 @@ idf_component_register(
         "web_config.c"
     INCLUDE_DIRS "."
     REQUIRES
-        driver
+        esp_driver_gpio
+        esp_driver_i2c
         nvs_flash
         bt
         esp_wifi
@@ -21,5 +22,4 @@ idf_component_register(
         esp_adc
         esp_hw_support
         esp_timer
-        json
 )

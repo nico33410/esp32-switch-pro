@@ -1,6 +1,6 @@
 # ESP32 Pro Controller
 
-Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware est écrit en C pour **ESP-IDF 5.5.6** et émule une Pro Controller via Bluetooth Classic HID.
+Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware cible **ESP-IDF 6.x** et émule une Pro Controller via Bluetooth Classic HID.
 
 ## Fonctions disponibles
 
@@ -19,9 +19,8 @@ Le projet ESP-IDF se trouve dans [`Esp32-pro/`](/G:/code/esp32-switch-pro/Esp32-
 
 ```bash
 cd Esp32-pro
-idf.py set-target esp32
-idf.py build
-idf.py -p COM3 flash monitor
+idf.py -B build-idf6 -D SDKCONFIG=sdkconfig.idf6 -D IDF_TARGET=esp32 build
+idf.py -B build-idf6 -p COM3 flash monitor
 ```
 
 Les paramètres matériels sont centralisés dans [`config.h`](/G:/code/esp32-switch-pro/Esp32-pro/main/config.h).

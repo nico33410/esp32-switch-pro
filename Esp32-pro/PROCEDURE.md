@@ -4,7 +4,7 @@
 
 - **VS Code** installé
 - **Extension ESP-IDF** installée (identifiant : `espressif.esp-idf-vscode-extension`)
-- **ESP-IDF v5.5.6** (API ADC oneshot)
+- **ESP-IDF 6.x**, avec la cible **esp32**
 - **Driver USB** de votre chip UART (CP2102, CH340 ou FTDI selon votre board)
 
 ---
@@ -14,11 +14,8 @@
 1. Ouvrir VS Code → `Ctrl+Shift+X`
 2. Chercher **ESP-IDF** → installer l'extension Espressif
 3. Ouvrir la palette de commandes : `Ctrl+Shift+P`
-4. Lancer : **ESP-IDF: Configure ESP-IDF Extension**
-5. Choisir **Express** → sélectionner la version **v5.5.6** (ou une révision 5.5 plus récente) → laisser le chemin par défaut → cliquer **Install**
-6. Attendre la fin de l'installation (5-15 min selon la connexion)
-
-> Le firmware utilise l'API ADC moderne `esp_adc/adc_oneshot.h`, compatible avec ESP-IDF 5.5.
+4. Installer une version stable **ESP-IDF 6.x** avec Espressif Installation Manager.
+5. Dans VS Code, lancer **ESP-IDF: Select Current ESP-IDF Version** et choisir l'installation 6.x.
 
 ---
 
@@ -58,8 +55,9 @@ Vérifier que ces options sont activées :
 
 Si vous devez changer quelque chose, sauvegarder avec `S`.
 
-> **Important après la migration depuis IDF 4.4** : supprimer le fichier `sdkconfig`
-> existant et laisser ESP-IDF 5.5 en régénérer un propre après `idf.py set-target esp32`.
+Pour conserver une configuration locale d’une version précédente, utiliser
+la commande de compilation isolée ci-dessous. Elle crée `sdkconfig.idf6`
+à partir de `sdkconfig.defaults` à la première compilation.
 
 ---
 
@@ -74,11 +72,16 @@ ESP-IDF: Build your Project
 Ou via le terminal intégré (`Ctrl+\``) :
 
 ```bash
-idf.py build
+idf.py -B build-idf6 -D SDKCONFIG=sdkconfig.idf6 -D IDF_TARGET=esp32 build
 ```
 
 La compilation dure 1-3 minutes la première fois.  
 Si elle réussit, vous verrez : `Project build complete.`
+Le premier build télécharge le composant `espressif/cjson`.
+Les commandes suivantes doivent utiliser le même dossier de build. Si vous
+utilisez les commandes de compilation de VS Code avec le dossier `build`,
+configurez un `sdkconfig` dédié à IDF 6 et remplacez `build-idf6` par `build`
+dans les commandes de flash.
 
 ---
 
@@ -96,8 +99,8 @@ ESP-IDF: Flash your Project
 Ou en terminal :
 
 ```bash
-idf.py -p COM3 flash        # Windows
-idf.py -p /dev/ttyUSB0 flash  # Linux/Mac
+idf.py -B build-idf6 -p COM3 flash        # Windows
+idf.py -B build-idf6 -p /dev/ttyUSB0 flash  # Linux/Mac
 ```
 
 > Si l'ESP32 ne passe pas en mode flash automatiquement, maintenir le bouton **BOOT**
@@ -109,7 +112,8 @@ idf.py -p /dev/ttyUSB0 flash  # Linux/Mac
 
 ### Flasher depuis des binaires sous Windows
 
-Après un build réussi, récupérer les fichiers du tableau et `build/flash_args`.
+Après un build réussi, récupérer les fichiers du tableau et `flash_args`
+dans le dossier utilisé pour la compilation (`build-idf6/` ci-dessus).
 Dans Espressif Flash Download Tool, sélectionner **ESP32**, cocher les trois
 lignes et renseigner les adresses du `flash_args` de cette compilation.
 Voici les valeurs pour la configuration du projet.
@@ -133,7 +137,7 @@ ESP-IDF: Monitor your Device
 Ou :
 
 ```bash
-idf.py -p COM3 monitor
+idf.py -B build-idf6 -p COM3 monitor
 ```
 
 Vous devriez voir au démarrage :
@@ -213,7 +217,7 @@ réglages sauvegardés et s’actualise par échantillons. Pour visualiser chaqu
 ## 9. Commande tout-en-un (build + flash + monitor)
 
 ```bash
-idf.py -p COM3 flash monitor
+idf.py -B build-idf6 -D SDKCONFIG=sdkconfig.idf6 -D IDF_TARGET=esp32 -p COM3 flash monitor
 ```
 
 ---
@@ -222,7 +226,7 @@ idf.py -p COM3 flash monitor
 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
-| Erreur liée à `sdkconfig` après passage depuis IDF 4.4 | Ancienne configuration générée | Supprimer `sdkconfig`, exécuter `idf.py set-target esp32`, puis reconstruire |
+| Erreur liée à `sdkconfig` après migration | Ancienne configuration générée | Utiliser le build isolé `build-idf6` avec `sdkconfig.idf6` |
 | `error: 'esp32' component not found` | Ancien CMakeLists | Déjà corrigé dans ce projet |
 | `Failed to connect to ESP32` | Mauvais port ou mode boot | Vérifier port, maintenir BOOT |
 | `MCP23017 timeout` | Câblage I2C ou adresse | Vérifier SDA/SCL et A0/A1/A2 → GND |

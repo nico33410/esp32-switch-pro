@@ -390,7 +390,8 @@ uint32_t mapping_apply(uint16_t mcp_state, bool l3, bool r3) {
     return output;
 }
 
-uint16_t mapping_curve_axis(uint16_t value, const uint8_t negative[5], const uint8_t positive[5]) {
+static uint16_t mapping_curve_axis(uint16_t value, const uint8_t negative[5],
+                                   const uint8_t positive[5]) {
     int delta = value - 2048;
     int span = delta < 0 ? 2048 : 2047;
     const uint8_t *curve = delta < 0 ? negative : positive;

@@ -4,7 +4,8 @@ schematic/*/*.zip
 schematic/*.kicad_prl
 schematic/*.gbr
 schematic/*.drl
-schematic/*.lck
 schematic/fp-info-cache
 schematic/#auto_saved_files#
+schematic/.history/
+schematic/.local-archive/
 .vscode/

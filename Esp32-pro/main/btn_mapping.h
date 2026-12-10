@@ -107,7 +107,6 @@ bool mapping_set_stick_flags(uint8_t profile, uint8_t flags);
 bool mapping_set_button_options(uint8_t profile, uint32_t mask, const uint16_t *hold_ms);
 bool mapping_set_action(uint8_t profile, uint8_t phys, const ButtonAction *action);
 bool mapping_set_curves(uint8_t profile, uint8_t stick, const uint8_t curves[4][5]);
-uint16_t mapping_curve_axis(uint16_t value, const uint8_t negative[5], const uint8_t positive[5]);
 
 uint32_t mapping_apply(uint16_t mcp_state, bool l3, bool r3);
 void mapping_reset_input_state(void);

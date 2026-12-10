@@ -4,12 +4,14 @@
  * Initialise le hardware, enregistre les callbacks, démarre le BT.
  * GPIO 16 actif au démarrage → mode configuration web (sans Bluetooth).
  *
- * Compatible ESP-IDF v5.5.x (API ADC oneshot)
+ * Cible ESP-IDF 6 (ADC oneshot et bus I2C maître)
  */
 #include "bt_types.h"
 #include "btn_mapping.h"
 #include "web_config.h"
-#include <stdlib.h>
+#include "driver/i2c_master.h"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
 
 static const char* TAG = "main";
 
@@ -21,24 +23,24 @@ void (*g_btn_cb)(void)   = NULL;
 void (*g_stick_cb)(void) = NULL;
 
 // ── MCP23017 ──────────────────────────────────────────────────
-#include "driver/i2c.h"
-
 #define MCP_IODIRA  0x00
 #define MCP_IODIRB  0x01
 #define MCP_GPPUA   0x0C
 #define MCP_GPPUB   0x0D
 #define MCP_GPIOA   0x12
 #define MCP_GPIOB   0x13
+#define MCP_I2C_TIMEOUT_MS 10
+
+static i2c_master_dev_handle_t mcp_device;
 
 static esp_err_t mcp_write(uint8_t reg, uint8_t val) {
     uint8_t buf[2] = {reg, val};
-    return i2c_master_write_to_device(I2C_NUM_0, MCP23017_ADDR, buf, 2,
-                                      pdMS_TO_TICKS(10));
+    return i2c_master_transmit(mcp_device, buf, sizeof(buf), MCP_I2C_TIMEOUT_MS);
 }
 
 static esp_err_t mcp_read(uint8_t reg, uint8_t *val) {
-    return i2c_master_write_read_device(I2C_NUM_0, MCP23017_ADDR,
-                                        &reg, 1, val, 1, pdMS_TO_TICKS(10));
+    return i2c_master_transmit_receive(mcp_device, &reg, 1, val, 1,
+                                       MCP_I2C_TIMEOUT_MS);
 }
 
 // Retourne les 16 bits du MCP, 1 = bouton enfoncé (inversé car actif bas)
@@ -209,16 +211,22 @@ static void cb_sticks(void) {
 // ── Init hardware ─────────────────────────────────────────────
 static void hw_init(void) {
     // I2C
-    i2c_config_t i2c_cfg = {
-        .mode             = I2C_MODE_MASTER,
-        .sda_io_num       = PIN_I2C_SDA,
-        .scl_io_num       = PIN_I2C_SCL,
-        .sda_pullup_en    = GPIO_PULLUP_ENABLE,
-        .scl_pullup_en    = GPIO_PULLUP_ENABLE,
-        .master.clk_speed = 400000,
+    i2c_master_bus_config_t bus_config = {
+        .i2c_port = I2C_NUM_0,
+        .sda_io_num = PIN_I2C_SDA,
+        .scl_io_num = PIN_I2C_SCL,
+        .clk_source = I2C_CLK_SRC_DEFAULT,
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true,
     };
-    ESP_ERROR_CHECK(i2c_param_config(I2C_NUM_0, &i2c_cfg));
-    ESP_ERROR_CHECK(i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0));
+    i2c_master_bus_handle_t bus;
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));
+    i2c_device_config_t mcp_config = {
+        .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = MCP23017_ADDR,
+        .scl_speed_hz = 400000,
+    };
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &mcp_config, &mcp_device));
 
     // MCP23017 : tout en entrée + pull-up
     ESP_ERROR_CHECK(mcp_write(MCP_IODIRA, 0xFF));

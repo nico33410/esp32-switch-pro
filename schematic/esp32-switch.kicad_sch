@@ -4,6 +4,10 @@
 	(generator_version "9.0")
 	(uuid "e3c75245-0a54-4dd7-901e-3668eebcfbc1")
 	(paper "A4")
+	(title_block
+		(title "Manette accessible — ESP32 Pro Controller")
+		(comment 1 "Carte actuelle — 6 faisceaux de commandes")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Socket"
 			(pin_names
@@ -8026,6 +8030,26 @@
 				)
 			)
 		)
+	)
+	(text "FAISCEAUX HORS CARTE\nJ1 : direction · J2 : système\nJ3 : ABXY · J4 : gâchettes\nJ5 : stick droit · J6 : stick gauche\nBrochage SP16 : wiring_diagram.html"
+		(at 237 34 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e133df80-c025-4b79-b27a-351dadf4a190")
+	)
+	(text "MODE RÉGLAGE\nGPIO16 à GND au démarrage.\nGPIO17–19 : réservés dans le firmware."
+		(at 237 64 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e133df80-c025-4b79-b27a-351dadf4a191")
+	)
+	(text "BATTERIE\nR1 et R2 : 10 kΩ chacun.\nGPIO36 mesure la moitié de VBAT."
+		(at 237 90 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e133df80-c025-4b79-b27a-351dadf4a192")
+	)
+	(text "POINTS À VÉRIFIER SUR CARTE\nGPIO12 et GPIO15 : les LEDs ne doivent\npas imposer de niveau au démarrage.\nVérifier le courant moteur pour Q1."
+		(at 237 120 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e133df80-c025-4b79-b27a-351dadf4a193")
 	)
 	(sheet_instances
 		(path "/"

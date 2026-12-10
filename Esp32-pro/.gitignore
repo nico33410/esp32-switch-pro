@@ -1,2 +1,4 @@
-.vscode/
 build/
+build-idf6/
+managed_components/
+sdkconfig.idf6
