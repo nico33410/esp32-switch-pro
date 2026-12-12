@@ -5,6 +5,7 @@
  * Câblage, couleurs, calibration : tout est ici.
  */
 #pragma once
+#include "sdkconfig.h"
 
 // ============================================================
 // MCP23017 — Boutons via I2C
@@ -39,6 +40,9 @@
 
 // Mode configuration — GPIO 16 actif bas au démarrage → serveur web
 #define PIN_CONFIG_MODE 16
+#define PIN_USB_POWER_GOOD 18
+#define PIN_BATTERY_CHARGING 36  // RJ45, CHG actif bas avec rappel externe
+#define PIN_LED_BATTERY_LOW 19
 
 // WiFi AP (mode configuration). Change this password before using the
 // controller outside a trusted environment.
@@ -66,9 +70,14 @@
 
 #define PIN_LED_1       27
 #define PIN_LED_2       14
-#define PIN_LED_3       12
 #define PIN_LED_4       13
+#ifdef CONFIG_PROCON_BOARD_RJ45
+#define PIN_LED_3       23
+#define PIN_LED_HOME    17
+#else
+#define PIN_LED_3       12
 #define PIN_LED_HOME    15
+#endif
 
 // ============================================================
 // Vibration

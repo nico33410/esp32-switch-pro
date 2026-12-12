@@ -101,6 +101,7 @@ static void hid_cb(esp_hidd_cb_event_t ev, esp_hidd_cb_param_t* p) {
         break;
 
     case ESP_HIDD_CLOSE_EVT:
+        comms_reset_vibration();
         if (p->close.conn_status == ESP_HIDD_CONN_STATE_DISCONNECTED) {
             g_connected = false;
             ESP_LOGI(TAG, "Déconnecté");

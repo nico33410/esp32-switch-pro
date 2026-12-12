@@ -67,6 +67,7 @@ static const char HTML_PAGE[] =
 "<button onclick='document.getElementById(\"editor\").close()'>Fermer</button></dialog>"
 "<div class='card'><h2>Zone de test en direct</h2>"
 "<p id='testProfile'>Profil actif</p><p>Bleu : mouvement mesuré · Orange : sortie calculée</p>"
+"<p id='powerStatus' hidden></p>"
 "<div class='live'><div><h3>Stick gauche</h3><canvas id='testLeft' width='150' height='150' aria-label='Position du stick gauche'></canvas></div>"
 "<div><h3>Stick droit</h3><canvas id='testRight' width='150' height='150' aria-label='Position du stick droit'></canvas></div></div>"
 "<h3>Boutons physiques</h3><div id='live' class='live'></div>"
@@ -146,6 +147,10 @@ static const char HTML_PAGE[] =
 "async function pollLive(){const status=document.getElementById('testStatus');"
 "try{const sample=await api('GET','/api/live');liveAxes=sample.axes;"
 "document.getElementById('testProfile').textContent='Profil actif : '+sample.profile;"
+"const power=document.getElementById('powerStatus');power.hidden=typeof sample.usb_power!=='boolean';"
+"if(!power.hidden){const battery=typeof sample.battery_percent==='number'?sample.battery_percent+' %':'inconnue';"
+"const source=sample.usb_power?(sample.charge_signal?'USB alimenté · cycle de charge signalé':'USB alimenté · aucun cycle signalé'):'Alimentation USB absente';"
+"power.textContent='Batterie : '+battery+' · '+source;}"
 "showTestButtons('live',sample.pressed);showTestButtons('liveOutput',sample.output);"
 "drawTestStick('testLeft',0,sample.axes,sample.mapped_axes);drawTestStick('testRight',2,sample.axes,sample.mapped_axes);"
 "status.textContent='';}catch(e){status.textContent='Aperçu indisponible';}setTimeout(pollLive,40);}"
@@ -329,6 +334,13 @@ static esp_err_t h_get_live(httpd_req_t *req) {
     mapping_apply_sticks(&lx, &ly, &rx, &ry);
     int mapped_axes[] = {lx, ly, rx, ry};
     cJSON_AddItemToObject(root, "mapped_axes", cJSON_CreateIntArray(mapped_axes, 4));
+#ifdef CONFIG_PROCON_BOARD_RJ45
+    int percent = hardware_battery_percent();
+    if (percent >= 0) cJSON_AddNumberToObject(root, "battery_percent", percent);
+    bool usb_power = gpio_get_level(PIN_USB_POWER_GOOD) == 0;
+    cJSON_AddBoolToObject(root, "usb_power", usb_power);
+    cJSON_AddBoolToObject(root, "charge_signal", usb_power && gpio_get_level(PIN_BATTERY_CHARGING) == 0);
+#endif
     return send_json(req, root);
 }
 

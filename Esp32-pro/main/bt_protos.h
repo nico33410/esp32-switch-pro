@@ -44,7 +44,11 @@ rb_err_t bt_start(void);
 void leds_set_player(uint8_t mask);
 void vibration_start(uint32_t ms);
 void vibration_stop(void);
+void comms_reset_vibration(void);
 int hardware_adc_read_raw(adc_channel_t channel);
+#ifdef CONFIG_PROCON_BOARD_RJ45
+int hardware_battery_percent(void);
+#endif
 
 // ── Niveau batterie (défini dans main.c) ──────────────────────
 extern uint8_t g_battery_level;

@@ -1,0 +1,10 @@
+menu "Carte de la manette"
+
+config PROCON_BOARD_RJ45
+    bool "Carte RJ45 avec jauge de batterie"
+    default n
+    help
+        Active le second MCP23017, le MAX17048 et les signaux USB/batterie.
+        Laisser désactivé pour la carte à connecteurs JST.
+
+endmenu

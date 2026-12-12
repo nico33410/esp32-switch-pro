@@ -12,6 +12,7 @@
 #include "driver/i2c_master.h"
 #include "esp_adc/adc_cali.h"
 #include "esp_adc/adc_cali_scheme.h"
+#include "esp_timer.h"
 
 static const char* TAG = "main";
 
@@ -32,23 +33,46 @@ void (*g_stick_cb)(void) = NULL;
 #define MCP_I2C_TIMEOUT_MS 10
 
 static i2c_master_dev_handle_t mcp_device;
+#ifdef CONFIG_PROCON_BOARD_RJ45
+static i2c_master_dev_handle_t mcp_extension;
+static i2c_master_dev_handle_t battery_gauge;
+static int battery_percent = -1;
+#endif
 
-static esp_err_t mcp_write(uint8_t reg, uint8_t val) {
+static esp_err_t mcp_write(i2c_master_dev_handle_t device, uint8_t reg, uint8_t val) {
     uint8_t buf[2] = {reg, val};
-    return i2c_master_transmit(mcp_device, buf, sizeof(buf), MCP_I2C_TIMEOUT_MS);
+    return i2c_master_transmit(device, buf, sizeof(buf), MCP_I2C_TIMEOUT_MS);
 }
 
-static esp_err_t mcp_read(uint8_t reg, uint8_t *val) {
-    return i2c_master_transmit_receive(mcp_device, &reg, 1, val, 1,
-                                       MCP_I2C_TIMEOUT_MS);
+static esp_err_t read_i2c_register(i2c_master_dev_handle_t device, uint8_t reg,
+                                  uint8_t *data, size_t length) {
+    return i2c_master_transmit_receive(device, &reg, 1, data, length, MCP_I2C_TIMEOUT_MS);
+}
+
+static void mcp_init_inputs(i2c_master_dev_handle_t device) {
+    ESP_ERROR_CHECK(mcp_write(device, MCP_IODIRA, 0xFF));
+    ESP_ERROR_CHECK(mcp_write(device, MCP_IODIRB, 0xFF));
+    ESP_ERROR_CHECK(mcp_write(device, MCP_GPPUA, 0xFF));
+    ESP_ERROR_CHECK(mcp_write(device, MCP_GPPUB, 0xFF));
 }
 
 // Retourne les 16 bits du MCP, 1 = bouton enfoncé (inversé car actif bas)
 static uint16_t mcp_read_buttons(void) {
     uint8_t a, b;
-    if (mcp_read(MCP_GPIOA, &a) != ESP_OK || mcp_read(MCP_GPIOB, &b) != ESP_OK)
+    if (read_i2c_register(mcp_device, MCP_GPIOA, &a, 1) != ESP_OK ||
+        read_i2c_register(mcp_device, MCP_GPIOB, &b, 1) != ESP_OK)
         return 0;
-    return ~((uint16_t)(b << 8) | a);
+    uint16_t pressed = ~((uint16_t)(b << 8) | a);
+#ifdef CONFIG_PROCON_BOARD_RJ45
+    // Garder les indices logiques utilisés par les profils existants.
+    pressed &= ~((1u << BTN_ZR) | (1u << BTN_DPAD_DOWN));
+    uint8_t extension;
+    if (read_i2c_register(mcp_extension, MCP_GPIOA, &extension, 1) == ESP_OK) {
+        if (!(extension & 1u)) pressed |= 1u << BTN_ZR;
+        if (!(extension & 2u)) pressed |= 1u << BTN_DPAD_DOWN;
+    }
+#endif
+    return pressed;
 }
 
 static void read_phys_inputs(uint16_t *mcp, bool *l3, bool *r3) {
@@ -99,13 +123,19 @@ static void leds_config_mode_blink(void *arg) {
 }
 
 // ── Vibration ────────────────────────────────────────────────
-static volatile uint32_t g_vib_stop_at = 0;
+static esp_timer_handle_t vibration_timer;
+static portMUX_TYPE vibration_lock = portMUX_INITIALIZER_UNLOCKED;
+static int64_t vibration_deadline_us;
+static int64_t vibration_limit_us;
+static int64_t vibration_request_end_us;
 
 // ── ADC oneshot (ESP-IDF 5.x) ───────────────────────────────
 // Une seule unité ADC1 est partagée par les quatre axes et la batterie.
 static adc_oneshot_unit_handle_t s_adc_handle;
+#ifndef CONFIG_PROCON_BOARD_RJ45
 static adc_cali_handle_t s_adc_cali_handle;
 static bool s_adc_cali_enabled;
+#endif
 
 static void adc_init(void) {
     adc_oneshot_unit_init_cfg_t unit_cfg = {
@@ -121,6 +151,7 @@ static void adc_init(void) {
     ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_LY, &channel_cfg));
     ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_RX, &channel_cfg));
     ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_RY, &channel_cfg));
+#ifndef CONFIG_PROCON_BOARD_RJ45
     ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc_handle, ADC_BATTERY, &channel_cfg));
 
     // Le Vref par défaut est utilisé seulement si l'eFuse de calibration est absent.
@@ -134,6 +165,7 @@ static void adc_init(void) {
         adc_cali_create_scheme_line_fitting(&cali_cfg, &s_adc_cali_handle) == ESP_OK;
     if (!s_adc_cali_enabled)
         ESP_LOGW(TAG, "Calibration ADC indisponible, mesure batterie désactivée");
+#endif
 }
 
 int hardware_adc_read_raw(adc_channel_t channel) {
@@ -142,27 +174,56 @@ int hardware_adc_read_raw(adc_channel_t channel) {
     return raw;
 }
 
-static void vibration_tick(void) {
-    uint32_t now = xTaskGetTickCount() * portTICK_PERIOD_MS;
-    if (g_vib_stop_at && now >= g_vib_stop_at) {
+static void vibration_timeout(void *arg) {
+    // Un ancien rappel peut déjà être en attente pendant un renouvellement.
+    portENTER_CRITICAL(&vibration_lock);
+    if (esp_timer_get_time() >= vibration_deadline_us) {
         gpio_set_level(PIN_VIBRATION, 0);
-        g_vib_stop_at = 0;
     }
+    portEXIT_CRITICAL(&vibration_lock);
 }
 
 void vibration_start(uint32_t ms) {
-    if (ms > VIBRATION_MAX_MS) ms = VIBRATION_MAX_MS;
-    gpio_set_level(PIN_VIBRATION, 1);
-    g_vib_stop_at = xTaskGetTickCount() * portTICK_PERIOD_MS + ms;
+    int64_t now = esp_timer_get_time();
+    portENTER_CRITICAL(&vibration_lock);
+    if (now >= vibration_request_end_us)
+        vibration_limit_us = now + VIBRATION_MAX_MS * 1000LL;
+    vibration_request_end_us = now + ms * 1000LL;
+    vibration_deadline_us = vibration_request_end_us;
+    if (vibration_deadline_us > vibration_limit_us)
+        vibration_deadline_us = vibration_limit_us;
+    int64_t delay_us = vibration_deadline_us - now;
+    gpio_set_level(PIN_VIBRATION, delay_us > 0);
+    portEXIT_CRITICAL(&vibration_lock);
+
+    esp_timer_stop(vibration_timer);
+    if (delay_us > 0 && esp_timer_start_once(vibration_timer, delay_us) != ESP_OK)
+        vibration_stop();
 }
 
 void vibration_stop(void) {
+    esp_timer_stop(vibration_timer);
+    portENTER_CRITICAL(&vibration_lock);
     gpio_set_level(PIN_VIBRATION, 0);
-    g_vib_stop_at = 0;
+    vibration_deadline_us = 0;
+    vibration_request_end_us = 0;
+    portEXIT_CRITICAL(&vibration_lock);
 }
 
 // ── Batterie ─────────────────────────────────────────────────
 static void battery_update(void) {
+#ifdef CONFIG_PROCON_BOARD_RJ45
+    uint8_t soc[2];
+    if (read_i2c_register(battery_gauge, 0x04, soc, sizeof(soc)) != ESP_OK) {
+        battery_percent = -1;
+        return;
+    }
+    battery_percent = soc[0] > 100 ? 100 : soc[0];
+    if (battery_percent <= 15) gpio_set_level(PIN_LED_BATTERY_LOW, 1);
+    if (battery_percent >= 18) gpio_set_level(PIN_LED_BATTERY_LOW, 0);
+    g_battery_level = battery_percent >= 80 ? 8 : battery_percent >= 50 ? 6 :
+                      battery_percent >= 25 ? 4 : battery_percent > 15 ? 2 : 1;
+#else
     if (!s_adc_cali_enabled) return;
     int raw;
     int mv;
@@ -178,7 +239,21 @@ static void battery_update(void) {
     else if (mv >= BAT_MV_LOW) g_battery_level = 2;
     else g_battery_level = 1;
     ESP_LOGI(TAG, "Batterie — %dmV niveau:%d/8", mv, g_battery_level);
+#endif
 }
+
+#ifdef CONFIG_PROCON_BOARD_RJ45
+int hardware_battery_percent(void) {
+    // Le mode réglage interroge /api/live fréquemment. Limiter les lectures I2C.
+    static int64_t next_sample_us;
+    int64_t now = esp_timer_get_time();
+    if (now >= next_sample_us) {
+        battery_update();
+        next_sample_us = now + 1000000;
+    }
+    return battery_percent;
+}
+#endif
 
 // ── Callbacks hardware ────────────────────────────────────────
 static void cb_buttons(void) {
@@ -186,7 +261,6 @@ static void cb_buttons(void) {
     bool l3, r3;
     read_phys_inputs(&mcp, &l3, &r3);
     mapping_apply(mcp, l3, r3);
-    vibration_tick();
 }
 
 static void cb_sticks(void) {
@@ -229,14 +303,22 @@ static void hw_init(void) {
     ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &mcp_config, &mcp_device));
 
     // MCP23017 : tout en entrée + pull-up
-    ESP_ERROR_CHECK(mcp_write(MCP_IODIRA, 0xFF));
-    ESP_ERROR_CHECK(mcp_write(MCP_IODIRB, 0xFF));
-    ESP_ERROR_CHECK(mcp_write(MCP_GPPUA,  0xFF));
-    ESP_ERROR_CHECK(mcp_write(MCP_GPPUB,  0xFF));
+    mcp_init_inputs(mcp_device);
     uint8_t mcp_probe;
-    ESP_ERROR_CHECK(mcp_read(MCP_GPIOA, &mcp_probe));
+    ESP_ERROR_CHECK(read_i2c_register(mcp_device, MCP_GPIOA, &mcp_probe, 1));
     (void)mcp_probe;
     ESP_LOGI(TAG, "MCP23017 OK (addr=0x%02X)", MCP23017_ADDR);
+#ifdef CONFIG_PROCON_BOARD_RJ45
+    mcp_config.device_address = 0x21;
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &mcp_config, &mcp_extension));
+    mcp_init_inputs(mcp_extension);
+    mcp_config.device_address = 0x36;
+    ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &mcp_config, &battery_gauge));
+    ESP_ERROR_CHECK(gpio_set_direction(PIN_USB_POWER_GOOD, GPIO_MODE_INPUT));
+    ESP_ERROR_CHECK(gpio_set_direction(PIN_BATTERY_CHARGING, GPIO_MODE_INPUT));
+    ESP_ERROR_CHECK(gpio_set_direction(PIN_LED_BATTERY_LOW, GPIO_MODE_OUTPUT));
+    gpio_set_level(PIN_LED_BATTERY_LOW, 0);
+#endif
 
     // Clics joystick
     gpio_config_t btn_cfg = {
@@ -261,6 +343,11 @@ static void hw_init(void) {
     };
     ESP_ERROR_CHECK(gpio_config(&vib_cfg));
     gpio_set_level(PIN_VIBRATION, 0);
+    const esp_timer_create_args_t timer_args = {
+        .callback = vibration_timeout,
+        .name = "vibration",
+    };
+    ESP_ERROR_CHECK(esp_timer_create(&timer_args, &vibration_timer));
 
     // ADC joysticks et batterie (API oneshot ESP-IDF 5.x)
     adc_init();

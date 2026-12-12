@@ -2,6 +2,8 @@
 
 Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware cible **ESP-IDF 6.x** et émule une Pro Controller via Bluetooth Classic HID.
 
+Le câblage décrit ci-dessous concerne la carte JST. La révision RJ45 utilise deux MCP23017, une jauge I²C et des GPIO différents pour les LED. Son brochage, son profil de compilation et les circuits restant à réaliser sont décrits dans la [spécification RJ45](schematic/procon-rj45/README.md).
+
 ## Fonctions disponibles
 
 - 16 boutons sur MCP23017 par I²C et deux clics de joystick sur GPIO.

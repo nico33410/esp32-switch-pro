@@ -15,6 +15,19 @@ static bool rumble_is_active(const uint8_t *data, uint16_t len) {
                          memcmp(data + 6, neutral, sizeof(neutral)) != 0);
 }
 
+void comms_reset_vibration(void) {
+    s_vibration_enabled = false;
+    vibration_stop();
+}
+
+static void handle_rumble(const uint8_t *data, uint16_t len) {
+    if (!s_vibration_enabled || len < 10) return;
+    if (rumble_is_active(data, len))
+        vibration_start(80);
+    else
+        vibration_stop();
+}
+
 // Appelé depuis bt_core.c (callback HID INTR_DATA)
 void comms_handle(uint8_t* data, uint16_t len) {
     extern uint8_t g_battery_level;
@@ -32,11 +45,14 @@ void comms_handle(uint8_t* data, uint16_t len) {
             ESP_LOGW(TAG, "Paquet sous-commande trop court (%u)", len);
             return;
         }
-        if (s_vibration_enabled && rumble_is_active(data, len))
-            vibration_start(80);
+        handle_rumble(data, len);
         report_subcmd_init(data[CMD_PKT_SUBCMD], SUBCMD_ACK_STD, g_battery_level);
         comms_handle_subcmd(data[CMD_PKT_SUBCMD], data, len);
         report_subcmd_send();
+        break;
+
+    case 0x10:  // Vibration seule
+        handle_rumble(data, len);
         break;
 
     // NFC/IR ou commande inconnue → rapport standard

@@ -1,4 +1,6 @@
 build/
 build-idf6/
+build-rj45/
 managed_components/
 sdkconfig.idf6
+sdkconfig.rj45
