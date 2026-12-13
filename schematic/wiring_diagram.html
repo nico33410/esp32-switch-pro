@@ -1,383 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>ESP32 Pro Controller — Schéma de câblage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProCon V2 · Plan de câblage</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0a0e1a; color: #e0e8ff; font-family: 'Rajdhani', sans-serif; min-height: 100vh; padding: 24px; }
-  h1 { font-size: 2rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #7df9ff; text-shadow: 0 0 18px #7df9ff88; margin-bottom: 4px; }
-  .subtitle { font-family: 'Share Tech Mono', monospace; color: #5a6a8a; font-size: 0.85rem; margin-bottom: 28px; letter-spacing: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1300px; }
-  .card { background: #111827; border: 1px solid #1e2d4a; border-radius: 10px; overflow: hidden; }
-  .card.wide { grid-column: span 2; }
-  .card.full { grid-column: span 3; }
-  .card-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1e2d4a; }
-  .card-header .icon { font-size: 1.2rem; }
-  .card-header .title { font-size: 0.95rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
-  .card-header .chip { margin-left: auto; font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; border: 1px solid; }
-  .card-body { padding: 14px 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  th { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: #5a6a8a; text-align: left; padding: 4px 8px 8px; border-bottom: 1px solid #1e2d4a; }
-  td { padding: 5px 8px; vertical-align: middle; }
-  tr:not(:last-child) td { border-bottom: 1px solid #0d1524; }
-  tr:hover td { background: #0d1a2e; }
-  .pin { font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; padding: 2px 7px; border-radius: 4px; display: inline-block; white-space: nowrap; }
-  .pin-gpio  { background: #0f2a1a; color: #4ade80; border: 1px solid #166534; }
-  .pin-adc   { background: #1a1a0a; color: #facc15; border: 1px solid #713f12; }
-  .pin-i2c   { background: #1a0a2a; color: #c084fc; border: 1px solid #6b21a8; }
-  .pin-mcp   { background: #0a1a2a; color: #7dd3fc; border: 1px solid #075985; }
-  .pin-pwr   { background: #2a0a0a; color: #f87171; border: 1px solid #991b1b; }
-  .pin-5v    { background: #2a1a0a; color: #fb923c; border: 1px solid #9a3412; }
-  .pin-gnd   { background: #111; color: #9ca3af; border: 1px solid #374151; }
-  .pin-pwm   { background: #1a100a; color: #fb923c; border: 1px solid #9a3412; }
-  .label { font-weight: 600; color: #cbd5e1; }
-  .note  { font-size: 0.78rem; color: #5a6a8a; font-family: 'Share Tech Mono', monospace; }
-  .section-title { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: #5a6a8a; font-family: 'Share Tech Mono', monospace; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px dashed #1e2d4a; }
-  .section-title:first-child { margin-top: 0; }
-  .c-blue   { color: #7dd3fc; border-color: #0369a1; background: #061522; }
-  .c-green  { color: #4ade80; border-color: #166534; background: #061a0e; }
-  .c-purple { color: #c084fc; border-color: #6b21a8; background: #130822; }
-  .c-yellow { color: #facc15; border-color: #713f12; background: #1a1302; }
-  .c-orange { color: #fb923c; border-color: #9a3412; background: #1a0d02; }
-  .c-teal   { color: #7df9ff; border-color: #0e7490; background: #041618; }
-  .note-box { background: #0d1524; border: 1px solid #1e2d4a; border-left: 3px solid #7df9ff; border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; color: #94a3b8; font-family: 'Share Tech Mono', monospace; line-height: 1.7; margin-top: 10px; }
-  .note-box b { color: #7df9ff; }
-  .warn-box { background: #1a1000; border: 1px solid #713f12; border-left: 3px solid #facc15; border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; color: #d97706; font-family: 'Share Tech Mono', monospace; line-height: 1.7; margin-top: 10px; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .badge-new { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; background: #1a2a0a; color: #4ade80; border: 1px solid #166534; border-radius: 3px; padding: 1px 5px; margin-left: 6px; vertical-align: middle; }
-  footer { margin-top: 24px; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: #2a3a5a; letter-spacing: 2px; }
-
-  /* Transistor diagram */
-  .transistor-diagram {
-    background: #0d1524;
-    border: 1px solid #1e2d4a;
-    border-radius: 6px;
-    padding: 14px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.8rem;
-    color: #94a3b8;
-    line-height: 1.9;
-    margin-top: 10px;
-  }
-  .transistor-diagram .hi { color: #7df9ff; }
-  .transistor-diagram .pwr { color: #fb923c; }
-  .transistor-diagram .gnd { color: #9ca3af; }
-  .transistor-diagram .gpio { color: #4ade80; }
+*{box-sizing:border-box}
+body{margin:0;background:#e6eeef;color:#112f40;font:16px 'Segoe UI',Arial,sans-serif}
+.finder{position:sticky;top:0;z-index:2}section{scroll-margin-top:85px}header{background:#102e3e;color:white}
+nav,.finder,main{max-width:1280px;margin:auto;padding:16px 3%}
+nav,.finder{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav strong{margin-right:auto;letter-spacing:1px}
+a{color:inherit;text-underline-offset:4px;padding:5px}
+button,select{font:inherit;border:1px solid #99b4ba;padding:8px 12px;border-radius:6px;cursor:pointer;background:white;color:#133a46}
+button{color:#102e3e;background:#b9f1dd;font-weight:600}
+.finder{background:#f8fffe;border-bottom:1px solid #bbd0cf}
+output{flex:1;min-width:240px;font-weight:600;line-height:1.55}
+main{padding-top:0}
+section{margin:20px 0;overflow:auto;box-shadow:0 4px 18px #153d4512;border-radius:9px}
+svg{display:block;width:100%;height:auto;min-width:870px;background:#fff;font-family:'Segoe UI',Arial,sans-serif}
+.active>rect{stroke:#fcab20;stroke-width:4}
+g[data-pick]{cursor:pointer}
+g[data-pick]:hover>rect{stroke:#f79b00;stroke-width:3}
+:focus-visible{outline:3px solid #ed9120}
+@media(max-width:740px){section{scroll-margin-top:142px}nav{gap:6px}nav strong{width:100%}output{flex-basis:100%}main{padding:0}section{border-radius:0}}
+@page{size:A4 landscape;margin:6mm}
+@media print{
+ body,main,section{margin:0;padding:0;max-width:none;box-shadow:none;background:white}
+ header,.finder{display:none}section{break-after:page;overflow:visible}section:last-child{break-after:auto}
+ svg{width:100%;min-width:0;height:auto}*{print-color-adjust:exact}
+ .active>rect,g[data-pick]:hover>rect{stroke:none}
+}
 </style>
-</head>
-<body>
-
-<h1>ESP32 Pro Controller</h1>
-<div class="subtitle">// SCHÉMA DE CÂBLAGE COMPLET — v3.0</div>
-
-<div class="grid">
-
-  <!-- MCP23017 -->
-  <div class="card wide">
-    <div class="card-header c-blue">
-      <span class="icon">🔵</span>
-      <span class="title">MCP23017</span>
-      <span class="chip c-blue">I²C @ 0x20 — 16 BOUTONS</span>
-    </div>
-    <div class="card-body">
-      <div class="two-col">
-        <div>
-          <div class="section-title">Port A — GPA0→GPA7</div>
-          <table>
-            <tr><th>PIN MCP</th><th>DEFINE</th><th>BOUTON</th></tr>
-            <tr><td><span class="pin pin-mcp">GPA0</span></td><td class="note">MCP_BTN_A</td><td class="label">A</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA1</span></td><td class="note">MCP_BTN_B</td><td class="label">B</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA2</span></td><td class="note">MCP_BTN_X</td><td class="label">X</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA3</span></td><td class="note">MCP_BTN_Y</td><td class="label">Y</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA4</span></td><td class="note">MCP_BTN_L</td><td class="label">L</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA5</span></td><td class="note">MCP_BTN_R</td><td class="label">R</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA6</span></td><td class="note">MCP_BTN_ZL</td><td class="label">ZL</td></tr>
-            <tr><td><span class="pin pin-mcp">GPA7</span></td><td class="note">MCP_BTN_ZR</td><td class="label">ZR</td></tr>
-          </table>
-        </div>
-        <div>
-          <div class="section-title">Port B — GPB0→GPB7</div>
-          <table>
-            <tr><th>PIN MCP</th><th>DEFINE</th><th>BOUTON</th></tr>
-            <tr><td><span class="pin pin-mcp">GPB0</span></td><td class="note">MCP_BTN_MINUS</td><td class="label">−</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB1</span></td><td class="note">MCP_BTN_PLUS</td><td class="label">+</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB2</span></td><td class="note">MCP_DPAD_LEFT</td><td class="label">◀ D-PAD LEFT</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB3</span></td><td class="note">MCP_DPAD_RIGHT</td><td class="label">▶ D-PAD RIGHT</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB4</span></td><td class="note">MCP_BTN_HOME</td><td class="label">🏠 HOME</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB5</span></td><td class="note">MCP_BTN_CAPTURE</td><td class="label">⬤ CAPTURE</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB6</span></td><td class="note">MCP_DPAD_UP</td><td class="label">▲ D-PAD UP</td></tr>
-            <tr><td><span class="pin pin-mcp">GPB7</span></td><td class="note">MCP_DPAD_DOWN</td><td class="label">▼ D-PAD DOWN</td></tr>
-          </table>
-        </div>
-      </div>
-      <div class="note-box">
-        <b>Câblage MCP23017 :</b> SDA → GPIO21 &nbsp;|&nbsp; SCL → GPIO22 &nbsp;|&nbsp; VDD (pin9) → 3.3V &nbsp;|&nbsp; VSS (pin10) → GND<br>
-        RESET (pin18) → 3.3V &nbsp;|&nbsp; A0/A1/A2 (pin15-16-17) → GND (adresse 0x20)<br>
-        Pull-up I²C <b>intégrés sur le module</b> (résistances 472 = 4.7kΩ vers VCC)<br>
-        Tous boutons : une borne sur GPx, l'autre sur <b>GND</b>
-      </div>
-    </div>
-  </div>
-
-  <!-- GPIO Directs -->
-  <div class="card">
-    <div class="card-header c-green">
-      <span class="icon">🟢</span>
-      <span class="title">GPIO Directs ESP32</span>
-      <span class="chip c-green">INPUT_PULLUP</span>
-    </div>
-    <div class="card-body">
-      <div class="section-title">Clics joysticks</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>FONCTION</th></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 25</span></td><td class="note">LSTICK_BTN_PIN</td><td class="label">🕹️ Clic gauche</td></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 26</span></td><td class="note">RSTICK_BTN_PIN</td><td class="label">🕹️ Clic droit</td></tr>
-      </table>
-      <div class="section-title">Lignes directes (hors connecteurs SP16)</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>FONCTION</th></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 16</span></td><td class="note">PIN_CONFIG_MODE</td><td class="label">GND au démarrage → mode WiFi</td></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 17–19</span></td><td class="note">—</td><td class="label">Réservés, non lus par le firmware</td></tr>
-      </table>
-      <div class="note-box">Boutons vers <b>GND</b> — pull-up interne ESP32</div>
-    </div>
-  </div>
-
-  <!-- Joysticks -->
-  <div class="card">
-    <div class="card-header c-yellow">
-      <span class="icon">🟡</span>
-      <span class="title">Joysticks Analogiques</span>
-      <span class="chip c-yellow">ADC1 uniquement</span>
-    </div>
-    <div class="card-body">
-      <div class="section-title">Joystick Gauche</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>SIGNAL</th></tr>
-        <tr><td><span class="pin pin-adc">GPIO 34</span></td><td class="note">STICK_LX_PIN</td><td class="label">LX — ADC1_CH6</td></tr>
-        <tr><td><span class="pin pin-adc">GPIO 35</span></td><td class="note">STICK_LY_PIN</td><td class="label">LY — ADC1_CH7</td></tr>
-        <tr><td><span class="pin pin-pwr">3.3V</span></td><td colspan="2" class="note">VCC joystick</td></tr>
-        <tr><td><span class="pin pin-gnd">GND</span></td><td colspan="2" class="note">GND joystick</td></tr>
-      </table>
-      <div class="section-title">Joystick Droit</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>SIGNAL</th></tr>
-        <tr><td><span class="pin pin-adc">GPIO 32</span></td><td class="note">STICK_RX_PIN</td><td class="label">RX — ADC1_CH4</td></tr>
-        <tr><td><span class="pin pin-adc">GPIO 33</span></td><td class="note">STICK_RY_PIN</td><td class="label">RY — ADC1_CH5</td></tr>
-        <tr><td><span class="pin pin-pwr">3.3V</span></td><td colspan="2" class="note">VCC joystick</td></tr>
-        <tr><td><span class="pin pin-gnd">GND</span></td><td colspan="2" class="note">GND joystick</td></tr>
-      </table>
-      <div class="warn-box">⚠ GPIO 34/35 : entrées uniquement, sans pull-up interne<br>GPIO25/26 sont utilisés en entrées numériques pour les clics L3/R3.</div>
-    </div>
-  </div>
-
-  <!-- LEDs -->
-  <div class="card">
-    <div class="card-header c-teal">
-      <span class="icon">💡</span>
-      <span class="title">LEDs</span>
-      <span class="chip c-teal">SORTIES GPIO</span>
-    </div>
-    <div class="card-body">
-      <div class="section-title">LEDs Joueur (1-4)</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>LED</th></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 27</span></td><td class="note">LED_1</td><td class="label">LED 1</td></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 14</span></td><td class="note">LED_2</td><td class="label">LED 2</td></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 12</span></td><td class="note">LED_3</td><td class="label">LED 3</td></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 13</span></td><td class="note">LED_4</td><td class="label">LED 4</td></tr>
-      </table>
-      <div class="section-title">LED HOME</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>LED</th></tr>
-        <tr><td><span class="pin pin-gpio">GPIO 15</span></td><td class="note">LED_HOME_PIN</td><td class="label">LED HOME</td></tr>
-      </table>
-      <div class="note-box">
-        LEDs avec <b>résistance intégrée</b> 3-6V<br>
-        Anode (+) → GPIO &nbsp;|&nbsp; Cathode (−) → GND
-      </div>
-    </div>
-  </div>
-
-  <!-- Vibration -->
-  <div class="card">
-    <div class="card-header c-orange">
-      <span class="icon">📳</span>
-      <span class="title">Vibration — BC547</span>
-      <span class="chip c-orange">GPIO 4 → TRANSISTOR → 5V</span>
-    </div>
-    <div class="card-body">
-      <table>
-        <tr><th>PATTE BC547</th><th>CONNEXION</th></tr>
-        <tr><td class="label">Base (centre)</td><td><span class="pin pin-gpio">GPIO 4</span> via R 1kΩ</td></tr>
-        <tr><td class="label">Collecteur (gauche)</td><td>Moteur → <span class="pin pin-5v">5V</span></td></tr>
-        <tr><td class="label">Émetteur (droite)</td><td><span class="pin pin-gnd">GND</span></td></tr>
-      </table>
-      <div class="transistor-diagram">
-        <span class="pwr">5V</span> ──────┬──────────┐<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">Cathode</span>&nbsp;&nbsp;&nbsp;[<span class="hi">Moteur</span>]<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1N4007&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">Anode</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──────────┤<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">Collecteur</span><br>
-        <span class="gpio">GPIO4</span>─R1kΩ─<span class="hi">Base</span>&nbsp;[BC547]<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">Émetteur</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="gnd">GND</span>
-      </div>
-      <div class="note-box" style="margin-top:10px">
-        BC547 vue face plate : <b>C — B — E</b><br>
-        Diode 1N4007 en <b>parallèle</b> sur le moteur<br>
-        Cathode (bague) → <b>5V</b> &nbsp;|&nbsp; Anode → Collecteur
-      </div>
-    </div>
-  </div>
-
-  <!-- Batterie + I2C -->
-  <div class="card">
-    <div class="card-header c-purple">
-      <span class="icon">🔋</span>
-      <span class="title">Batterie &amp; I²C</span>
-      <span class="chip c-purple">ADC + BUS</span>
-    </div>
-    <div class="card-body">
-      <div class="section-title">Batterie LiPo</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>SIGNAL</th></tr>
-        <tr><td><span class="pin pin-adc">GPIO 36</span></td><td class="note">BATTERY_PIN</td><td class="label">Mesure tension</td></tr>
-      </table>
-      <div class="note-box">
-        Diviseur 1:2<br>
-        VBAT → R1 10kΩ → GPIO36 → R2 10kΩ → GND<br>
-        4.2V LiPo → 2.1V sur GPIO36<br>
-        ⚠ GPIO 36 : input only
-      </div>
-      <div class="section-title">Bus I²C</div>
-      <table>
-        <tr><th>GPIO</th><th>DEFINE</th><th>→ MCP</th></tr>
-        <tr><td><span class="pin pin-i2c">GPIO 21</span></td><td class="note">I2C_SDA</td><td class="label">SDA → pin 13</td></tr>
-        <tr><td><span class="pin pin-i2c">GPIO 22</span></td><td class="note">I2C_SCL</td><td class="label">SCL → pin 12</td></tr>
-      </table>
-      <div class="note-box">Pull-up I²C <b>intégrés sur le module</b> MCP23017</div>
-    </div>
-  </div>
-
-  <!-- Faisceaux SP16 -->
-  <div class="card full">
-    <div class="card-header c-teal">
-      <span class="icon">🔌</span>
-      <span class="title">Faisceaux — JST 8 broches vers SP16-9F</span>
-      <span class="chip c-teal">6 × CONNECTEURS RONDS</span>
-    </div>
-    <div class="card-body">
-      <div class="note-box">
-        Le tableau donne le chemin complet <b>fonction → JST de la carte → connecteur rond SP16 → numéro de fil</b>. Les fils 3 à 6 sont normalisés entre les faisceaux : un même numéro porte les fonctions regroupées ci-dessous. La broche 9 reste réservée. Vérifier le repère mécanique <b>1</b> du SP16 avant sertissage.
-      </div>
-      <div class="two-col">
-        <div>
-          <div class="section-title">J1 → SP16-1 — Direction</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>6</td><td>D-Pad bas (MCP GPB7)</td></tr><tr><td>4</td><td>4</td><td>D-Pad haut (MCP GPB6)</td></tr>
-            <tr><td>5</td><td>3</td><td>D-Pad droite (MCP GPB3)</td></tr><tr><td>6</td><td>5</td><td>D-Pad gauche (MCP GPB2)</td></tr>
-            <tr><td>7–8</td><td>7–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-          <div class="section-title">J2 → SP16-2 — Système</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>6</td><td>Capture (MCP GPB5)</td></tr><tr><td>4</td><td>3</td><td>Home (MCP GPB4)</td></tr>
-            <tr><td>5</td><td>4</td><td>Plus (MCP GPB1)</td></tr><tr><td>6</td><td>5</td><td>Minus (MCP GPB0)</td></tr>
-            <tr><td>7–8</td><td>7–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-          <div class="section-title">J3 → SP16-3 — ABXY</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>3</td><td>A (MCP GPA0)</td></tr><tr><td>4</td><td>6</td><td>B (MCP GPA1)</td></tr>
-            <tr><td>5</td><td>4</td><td>X (MCP GPA2)</td></tr><tr><td>6</td><td>5</td><td>Y (MCP GPA3)</td></tr>
-            <tr><td>7–8</td><td>7–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-        </div>
-        <div>
-          <div class="section-title">J4 → SP16-4 — Gâchettes</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>5</td><td>L (MCP GPA4)</td></tr><tr><td>4</td><td>4</td><td>R (MCP GPA5)</td></tr>
-            <tr><td>5</td><td>6</td><td>ZL (MCP GPA6)</td></tr><tr><td>6</td><td>3</td><td>ZR (MCP GPA7)</td></tr>
-            <tr><td>7–8</td><td>7–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-          <div class="section-title">J5 → SP16-5 — Joystick droit</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>4</td><td>RX → GPIO32</td></tr><tr><td>4</td><td>3</td><td>RY → GPIO33</td></tr>
-            <tr><td>5</td><td>5</td><td>R3 → GPIO26</td></tr><tr><td>6–8</td><td>6–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-          <div class="section-title">J6 → SP16-6 — Joystick gauche</div>
-          <table><tr><th>JST carte</th><th>SP16 / fil</th><th>SIGNAL</th></tr>
-            <tr><td>1</td><td>1</td><td>3.3V</td></tr><tr><td>2</td><td>2</td><td>GND</td></tr>
-            <tr><td>3</td><td>3</td><td>LX → GPIO34</td></tr><tr><td>4</td><td>4</td><td>LY → GPIO35</td></tr>
-            <tr><td>5</td><td>5</td><td>L3 → GPIO25</td></tr><tr><td>6–8</td><td>6–8</td><td>Réservé</td></tr><tr><td>—</td><td>9</td><td>Réservé</td></tr></table>
-        </div>
-      </div>
-      <div class="warn-box">GPIO16–19 et les cinq LEDs restent sur des fils directs dans le PCB actuel. Ils ne font pas partie de ces six faisceaux SP16.</div>
-    </div>
-  </div>
-
-  <!-- Récap complet -->
-  <div class="card full">
-    <div class="card-header c-teal">
-      <span class="icon">📋</span>
-      <span class="title">Récapitulatif complet — tous GPIO ESP32</span>
-    </div>
-    <div class="card-body">
-      <div class="two-col">
-        <table>
-          <tr><th>GPIO</th><th>DEFINE</th><th>FONCTION</th><th>TYPE</th></tr>
-          <tr><td><span class="pin pin-i2c">GPIO 21</span></td><td class="note">I2C_SDA</td><td class="label">I²C SDA → MCP23017</td><td class="note">I2C</td></tr>
-          <tr><td><span class="pin pin-i2c">GPIO 22</span></td><td class="note">I2C_SCL</td><td class="label">I²C SCL → MCP23017</td><td class="note">I2C</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 25</span></td><td class="note">LSTICK_BTN_PIN</td><td class="label">🕹️ Clic joystick gauche</td><td class="note">INPUT_PULLUP</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 26</span></td><td class="note">RSTICK_BTN_PIN</td><td class="label">🕹️ Clic joystick droit</td><td class="note">INPUT_PULLUP</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 16</span></td><td class="note">PIN_CONFIG_MODE</td><td class="label">Mode configuration au démarrage</td><td class="note">INPUT_PULLUP</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 17</span></td><td class="note">—</td><td class="label">Réservé</td><td class="note">—</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 18</span></td><td class="note">—</td><td class="label">Réservé</td><td class="note">—</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 19</span></td><td class="note">—</td><td class="label">Réservé</td><td class="note">—</td></tr>
-          <tr><td><span class="pin pin-adc">GPIO 34</span></td><td class="note">STICK_LX_PIN</td><td class="label">Joystick gauche X</td><td class="note">ADC1_CH6</td></tr>
-          <tr><td><span class="pin pin-adc">GPIO 35</span></td><td class="note">STICK_LY_PIN</td><td class="label">Joystick gauche Y</td><td class="note">ADC1_CH7</td></tr>
-        </table>
-        <table>
-          <tr><th>GPIO</th><th>DEFINE</th><th>FONCTION</th><th>TYPE</th></tr>
-          <tr><td><span class="pin pin-adc">GPIO 32</span></td><td class="note">STICK_RX_PIN</td><td class="label">Joystick droit X</td><td class="note">ADC1_CH4</td></tr>
-          <tr><td><span class="pin pin-adc">GPIO 33</span></td><td class="note">STICK_RY_PIN</td><td class="label">Joystick droit Y</td><td class="note">ADC1_CH5</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 27</span></td><td class="note">LED_1</td><td class="label">LED joueur 1</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 14</span></td><td class="note">LED_2</td><td class="label">LED joueur 2</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 12</span></td><td class="note">LED_3</td><td class="label">LED joueur 3</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 13</span></td><td class="note">LED_4</td><td class="label">LED joueur 4</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 15</span></td><td class="note">LED_HOME_PIN</td><td class="label">LED HOME</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-gpio">GPIO 4</span></td><td class="note">VIBRATION_PIN</td><td class="label">Moteur vibrant → BC547</td><td class="note">OUTPUT</td></tr>
-          <tr><td><span class="pin pin-adc">GPIO 36</span></td><td class="note">BATTERY_PIN</td><td class="label">Mesure batterie</td><td class="note">ADC1_CH0</td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Légende -->
-  <div class="card">
-    <div class="card-header" style="background:#0a0e1a; border-color:#1e2d4a">
-      <span class="icon">🗺️</span>
-      <span class="title" style="color:#94a3b8">Légende</span>
-    </div>
-    <div class="card-body">
-      <table>
-        <tr><td><span class="pin pin-gpio">GPIO</span></td><td class="note">Digital input/output</td></tr>
-        <tr><td><span class="pin pin-adc">ADC</span></td><td class="note">Entrée analogique 12-bit</td></tr>
-        <tr><td><span class="pin pin-i2c">I²C</span></td><td class="note">Bus données I²C</td></tr>
-        <tr><td><span class="pin pin-mcp">MCP</span></td><td class="note">Pin MCP23017</td></tr>
-        <tr><td><span class="pin pin-pwr">3.3V</span></td><td class="note">Alimentation 3.3V</td></tr>
-        <tr><td><span class="pin pin-5v">5V</span></td><td class="note">Alimentation 5V (LiPo Rider)</td></tr>
-        <tr><td><span class="pin pin-gnd">GND</span></td><td class="note">Masse commune</td></tr>
-      </table>
-    </div>
-  </div>
-
-</div>
-
-<footer>// ESP32 PRO CONTROLLER v3.0 — LEDs résistance intégrée — BC547 low-side switch — Pull-up I²C sur module MCP</footer>
-
-</body>
+<header><nav><strong>PROCON &nbsp; / &nbsp; V2</strong><a href="#ensemble">Cartes</a><a href="#boutons">Boutons</a><a href="#sticks">Joysticks</a><a href="#facade">Façade et LED</a><button type="button" onclick="window.print()">Imprimer</button></nav></header>
+<div class="finder"><label for="pick">Suivre un fil</label><select id="pick"></select><output id="route" for="pick" aria-live="polite"></output></div>
+<main id="pages"></main>
+<noscript>Le plan interactif nécessite JavaScript. <a href="wiring_diagram.pdf">Ouvrir les quatre planches PDF</a></noscript>
+<script>
+'use strict';
+const ink='#112f40',sub='#486371',sea='#006c64',gray='#50616b',white='#ffffff',fog='#f1f6f7',mint='#e0f5ef',amber='#fff0d6',red='#a33621';
+const palette=['#0f608d','#834699','#007358','#a44322','#b35b06','#804019'];
+const colors=[gray,'#2464af','#008773','#85469d','#b75509'];
+const ports=['Direction','Système','ABXY','Gâchettes','Stick droit','Stick gauche'];
+const positions=['Commun','Bas droite','Haut droite','Haut gauche','Bas gauche'];
+const wiring=[[{"name":"Bas","id":"BTN_BAS","port":1,"rj":3,"xh":2,"jack":15,"ring":"","input":"U2 · GPA1"},{"name":"Droite","id":"BTN_DROITE","port":1,"rj":4,"xh":3,"jack":12,"ring":"","input":"U1 · GPB3"},{"name":"Haut","id":"BTN_HAUT","port":1,"rj":5,"xh":4,"jack":13,"ring":"","input":"U1 · GPB6"},{"name":"Gauche","id":"BTN_GAUCHE","port":1,"rj":6,"xh":5,"jack":14,"ring":"","input":"U1 · GPB2"}],[{"name":"HOME","id":"BTN_HOME","port":2,"rj":3,"xh":2,"jack":16,"ring":"","input":"U1 · GPB4"},{"name":"+","id":"BTN_PLUS","port":2,"rj":4,"xh":3,"jack":17,"ring":"","input":"U1 · GPB1"},{"name":"−","id":"BTN_MOINS","port":2,"rj":5,"xh":4,"jack":18,"ring":"","input":"U1 · GPB0"},{"name":"Capture","id":"BTN_CAPTURE","port":2,"rj":6,"xh":5,"jack":19,"ring":"","input":"U1 · GPB5"}],[{"name":"A","id":"BTN_A","port":3,"rj":3,"xh":2,"jack":20,"ring":"","input":"U1 · GPA0"},{"name":"X","id":"BTN_X","port":3,"rj":4,"xh":3,"jack":21,"ring":"","input":"U1 · GPA2"},{"name":"Y","id":"BTN_Y","port":3,"rj":5,"xh":4,"jack":22,"ring":"","input":"U1 · GPA3"},{"name":"B","id":"BTN_B","port":3,"rj":6,"xh":5,"jack":23,"ring":"","input":"U1 · GPA1"}],[{"name":"ZR","id":"BTN_ZR","port":4,"rj":3,"xh":2,"jack":24,"ring":"","input":"U2 · GPA0"},{"name":"R","id":"BTN_R","port":4,"rj":4,"xh":3,"jack":25,"ring":"","input":"U1 · GPA5"},{"name":"L","id":"BTN_L","port":4,"rj":5,"xh":4,"jack":26,"ring":"","input":"U1 · GPA4"},{"name":"ZL","id":"BTN_ZL","port":4,"rj":6,"xh":5,"jack":27,"ring":"","input":"U1 · GPA6"}],[{"name":"RX","id":"RX","port":5,"rj":3,"xh":2,"jack":30,"ring":"R1","input":"GPIO 32"},{"name":"RY","id":"RY","port":5,"rj":4,"xh":3,"jack":30,"ring":"R2","input":"GPIO 33"},{"name":"R3","id":"BTN_R3","port":5,"rj":5,"xh":4,"jack":28,"ring":"","input":"GPIO 26"}],[{"name":"LX","id":"LX","port":6,"rj":3,"xh":2,"jack":31,"ring":"R1","input":"GPIO 34"},{"name":"LY","id":"LY","port":6,"rj":4,"xh":3,"jack":31,"ring":"R2","input":"GPIO 35"},{"name":"L3","id":"BTN_L3","port":6,"rj":5,"xh":4,"jack":29,"ring":"","input":"GPIO 25"}]];
+const controls=wiring.flat();
+const byJack=Array.from({length:20},(_,i)=>controls.find(c=>c.jack===i+12));
+let art='';
+function rect(x,y,w,h,fill=fog,r=8,edge='none'){
+ art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+edge+'"/>';
+}
+function line(points,color=gray,width=2){
+ art+='<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function dot(x,y,r=4,fill=ink){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'}
+function text(x,y,value,size=17,fill=ink,weight=500,anchor='start'){
+ art+='<text x="'+x+'" y="'+(y+size*.34)+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function center(x,y,v,size=17,fill=ink,w=600){text(x,y,v,size,fill,w,'middle')}
+function tag(x,y,w,s,bg=sea,fg=white){rect(x,y,w,28,bg,5);center(x+w/2,y+14,s,15,fg,700)}
+function pickStart(c){art+='<g data-pick="'+c.id+'">'}
+function endGroup(){art+='</g>'}
+function start(page,title,subtitle){
+ art='';text(36,30,'PROCON    /    V2      •      CÂBLAGE',16,sea,750);
+ text(1164,30,'0'+page+'   /   04      •      PROFIL RJ45',15,sub,650,'end');
+ text(36,76,title,34,ink,740);text(36,114,subtitle,18,sub);
+}
+function finish(id,caption,note){
+ line([[36,786],[1164,786]],'#bbccce',1.3);
+ text(36,807,note,15,sub,550);
+ text(1164,807,'Prototype   /   Hors échelle',14,sub,600,'end');
+ document.getElementById('pages').insertAdjacentHTML('beforeend','<section id="'+id+'" aria-label="'+caption+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="'+caption+'"><title>'+caption+'</title>'+art+'</svg></section>');
+}
+function terminal(x,y,n,color=gray){
+ dot(x,y,13,color);center(x,y,n,16,white,700);
+}
+function caution(y,s){rect(36,y,1128,42,amber);text(52,y+21,s,17,'#783912',650)}
+function boardView(){
+ start(1,'Relier les deux cartes','Vue de dessus, façade des commandes en haut. Les cartes sont séparées ici pour montrer les six nappes.');
+ const col=i=>150+i*176;
+ rect(36,145,1128,178,'#163c55',12);
+ text(54,167,'CARTE DES JACKS    /    210 × 60 mm',16,white,700);
+ text(1144,167,'J12 – J29   boutons TS      •      J30 – J31   joysticks TRRS',16,white,550,'end');
+ byJack.forEach((c,i)=>{
+  const x=75+55.2*i;
+  const s=i===18?'XY D':i===19?'XY G':c.name;
+  pickStart(c);rect(x-25,188,50,73,i<18?'#f3f8fa':'#ffce87',5);
+  dot(x,201,9,ink);dot(x,201,4,'#748e9c');
+  center(x,225,'J'+(i+12),15,ink,700);
+  center(x,247,s==='Capture'?'CAP':s,s.length>5?12:14,ink,650);endGroup();
+ });
+ rect(36,431,1128,290,'#07544f',12);
+ for(let i=0;i<6;i++){
+  const x=col(i),j='J'+(32+i);
+  for(const yy of [276,514]){
+   rect(x-56,yy,112,35,'#f8f6e8',5);
+   text(x-50,yy+17,j,15,ink,750);
+   for(let p=0;p<5;p++){dot(x-7+p*13,yy+17,5,p? '#aa9365':red);center(x-7+p*13,yy+17,p+1,9,white)}
+  }
+  for(let p=0;p<5;p++)line([[x-7+p*13,311],[x-7+p*13,416],[x-79+p*4,438],[x-79+p*4,495],[x-7+p*13,514]],colors[p],3);
+  rect(x-63,343,127,66,white,6,palette[i]);
+  center(x,361,j+' ↔ '+j,17,palette[i],700);center(x,389,ports[i],18,ink,700);
+  rect(x-57,441,114,53,i<4?'#d8f3ea':'#ffda9d',5);
+  center(x,455,'J'+(i+1)+'   RJ45',16);center(x,478,ports[i],15,ink,700);
+ }
+ text(54,575,'CARTE PRINCIPALE    /    210 × 158 mm',16,white,700);
+ text(1144,575,'Bord avant aligné avec la carte supérieure',16,white,500,'end');
+ rect(61,598,392,49,'#13383b',6);center(257,622,'−     BT1    /    18650 protégée     +',19,white);
+ tag(486,606,106,'J10  NTC','#d8f3ea',ink);tag(631,606,93,'RESET',ink);tag(735,606,84,'BOOT',ink);
+ tag(908,609,206,'ESP32   /   antenne →',ink);
+ [['J7   Réglage',488],['J11   USB-C',618],['SW1   Marche',745],['J8   LED',889],['J9   Moteur',1033]].forEach(([s,x])=>tag(x-49,673,122,s,white,ink));
+ text(56,687,'Nappes XH 5 voies   •   2,50 mm   •   1 vers 1',17,white,600);
+ caution(735,'Couper SW1 avant de débrancher. Utiliser des cordons RJ45 droits à 8 fils. Ne jamais connecter à Ethernet ou au PoE.');
+ finish('ensemble','Plan des deux cartes','Couleurs indicatives. Contrôler la continuité de chaque nappe, de 1 vers 1 jusqu’à 5 vers 5, hors tension.');
+}
+function buttonView(){
+ start(2,'Câbler les quatre boîtiers de boutons','Même faisceau dans tous les boîtiers. Le port du cœur détermine les fonctions. Vue de face, câble vers le haut.');
+ rect(36,142,1128,233,fog);
+ text(56,166,'MODULE    /    J1  RJ45   →   J2  JST XH 5',17,sea,750);
+ center(105,201,'RJ45');center(226,201,'XH');
+ for(let i=0;i<5;i++){
+  const y=228+30*i;
+  line([[105,y],[226,y]],colors[i],3);
+  terminal(105,y,i+2,colors[i]);terminal(226,y,i+1,colors[i]);
+  text(258,y,positions[i],16,ink,650)
+ }
+ text(426,166,'Poussoirs normalement ouverts',17,sea,750);
+ for(let i=0;i<4;i++){
+  const y=219+39*i;
+  line([[432,y],[519,y]],colors[i+1],3);terminal(432,y,i+2,colors[i+1]);
+  line([[519,y],[562,y-16]],ink,3);dot(519,y);dot(568,y);
+  line([[568,y],[656,y]],gray,3);dot(656,y);text(680,y,positions[i+1],16);
+ }
+ line([[656,188],[656,336]],gray,3);terminal(656,188,1);
+ text(680,188,'Masse commune',16);
+ rect(870,171,264,181,ink,12);rect(983,159,38,12,gray,3);
+ [4,3,5,2].forEach((n,i)=>{
+  const x=938+128*(i%2),y=220+82*Math.floor(i/2);
+  dot(x,y,33,colors[n-1]);center(x,y,'Fil '+n,19,white)
+ });
+ for(let i=0;i<4;i++){
+  const x=36+i*285;
+  const order=[4,3,5,2];
+  rect(x,392,273,197,ink,10);tag(x+10,404,253,'J'+(i+1)+'   /   '+ports[i]+'    •    J'+(32+i),palette[i]);
+  order.forEach((f,k)=>{
+   const c=wiring[i].find(t=>t.xh===f),a=x+10+129*(k%2),b=443+70*Math.floor(k/2);
+   pickStart(c);rect(a,b,124,62,white,6);center(a+62,b+17,c.name,19,ink,750);
+   center(a+62,b+38,'Fil '+f+'   ·   RJ '+c.rj+'   ·   J'+c.jack,13,colors[f-1],700);
+   center(a+62,b+53,c.input,12.5,sub,600);endGroup();
+  });
+ }
+ text(36,616,'Lire une case',20,sea,700);
+ text(36,648,'A   →   prise J3 du cœur   →   contact RJ45 3   →   fil XH 2 du module   →   poussoir en bas à droite. Retour par XH 1.',17,ink,650);
+ text(36,679,'Le jack J20 commande aussi A. Relier la pointe du jack TS au contact du poussoir et le corps à son autre borne.',17);
+ text(36,708,'U1 = MCP23017 à 0x20. U2 = MCP23017 à 0x21. Les noms indiquent le câblage avant remappage logiciel.',16,sub);
+ caution(733,'Boîtiers de boutons sur J1 à J4 uniquement. Isoler les contacts RJ45 1, 7 et 8. Les quatre poussoirs partagent le fil XH 1.');
+ finish('boutons','Boîtiers de boutons','Adaptateur vu côté composants, RJ45 en bas, XH en haut. Lire les fils XH de 1 à 5 de gauche à droite.');
+}
+function stickView(){
+ start(3,'Raccorder les joysticks et leurs clics','J5 reçoit le joystick droit et J6 le gauche. Les deux boîtiers utilisent le même adaptateur RJ45 vers XH 5 voies.');
+ for(let i=0;i<2;i++){
+  const x=36+572*i;
+  rect(x,144,556,330,fog,10);
+  tag(x+15,158,526,'J'+(5+i)+'    /    '+ports[i+4]+'     •     nappe J'+(36+i)+'     •     TRRS J'+(30+i),palette[i+4]);
+  ['RJ45','XH','Module','Fonction'].forEach((s,j)=>center(x+[51,163,280,430][j],211,s,16,sub));
+  const signals=['GND','VRx','VRy','SW','VCC'];
+  const values=['Masse commune','X   /   GPIO'+(32+i*2),'Y   /   GPIO'+(33+i*2),(i?'L3':'R3')+'   /   GPIO'+(26-i)+'   /   J'+(28+i),'3,3 V via R'+(42+i)+'   •   100 Ω'];
+  for(let f=1;f<=5;f++){
+   const y=249+(f-1)*47,col=colors[f-1],c=wiring[4+i].find(a=>a.xh===f);
+   if(c)pickStart(c);
+   rect(x+12,y-19,532,38,white,6);
+   line([[x+51,y],[x+280,y]],col,3);
+   terminal(x+51,y,f+1,col);terminal(x+163,y,f,col);
+   rect(x+241,y-15,78,30,col,5);center(x+280,y,signals[f-1],16,white);
+   center(x+430,y,values[f-1],16,ink,650);
+   if(c)endGroup();
+  }
+ }
+ text(36,509,'Autre branchement par jack 3,5 mm',23,ink,700);
+ text(36,542,'Fiche TRRS vue de profil. De la pointe vers le câble, suivre les quatre contacts métalliques.',17,sub);
+ rect(69,601,536,36,'#c7cfd4',16);rect(598,580,172,78,ink,14);rect(764,608,109,22,gray,8);
+ [182,289,396].forEach(x=>rect(x,600,10,38,ink,1));
+ const marks=[[125,'T','3,3 V limité',4],[240,'R1','Axe X',1],[345,'R2','Axe Y',2],[502,'S','Masse',0]];
+ marks.forEach(([x,p,s,f])=>{
+  line([[x,619],[x,665]],colors[f],3);dot(x,619,6,colors[f]);
+  center(x,579,p,17);center(x,686,s,17,colors[f],700);
+ });
+ center(684,618,'TRRS',21,white);
+ text(896,581,'Clic séparé sur jack TS',18,sea,700);
+ text(896,615,'J28   •   R3 droit',17);text(896,646,'J29   •   L3 gauche',17);
+ text(896,680,'Pointe ↔ corps au clic',16,sub);
+ caution(732,'Choisir une seule entrée par joystick, RJ45 ou TRRS. Ne brancher ni casque ni source audio. Utiliser des sticks 3,3 V.');
+ finish('sticks','Raccordement des joysticks','Les bornes VRx et VRy sont les curseurs. Sur un stick nu, le clic relie le fil 4 au fil 1. Se fier aux noms des bornes.');
+}
+function serviceView(){
+ start(4,'Brancher la façade et l’alimentation','Vue côté composants, RJ45 en haut. Les numéros correspondent aux broches sur la carte principale.');
+ rect(36,145,553,298,fog);rect(605,145,559,298,fog);
+ text(55,172,'Interrupteurs   /   borniers à vis',20,sea,750);
+ [[237,'SW1','Marche / arrêt','SYS','EN','Fermé en marche. Aucune masse sur SW1.'],[355,'J7','Jeu / réglages','GPIO16','GND','Fermé au démarrage pour les réglages.']].forEach(([y,j,label,a,b,note])=>{
+  tag(56,y-15,65,j,ink);text(139,y,label,18,ink,700);
+  line([[342,y],[391,y]],sea,3);line([[391,y],[441,y-22]],ink,3);line([[448,y],[515,y]],sea,3);
+  dot(391,y);dot(448,y);terminal(342,y,1,sea);terminal(515,y,2,sea);
+  center(342,y+29,a,14);center(515,y+29,b,14);text(56,y+57,note,16,sub);
+ });
+ text(626,172,'BT1   /   support soudé BH-18650-PC',20,sea,750);
+ rect(631,201,508,70,ink,10);rect(669,209,427,54,'#316884',14);
+ center(650,234,'−',28,white);center(1117,234,'+',28,white);center(883,234,'18650 protégée   /   1S',21,white);
+ text(628,303,'J10    •    Sonde NTC 10 kΩ  /  103AT-2',17,ink,700);
+ line([[659,347],[817,347],[829,337],[844,357],[859,337],[874,357],[889,337],[902,347],[1102,347]],sea,2.8);
+ terminal(659,347,1,sea);terminal(1102,347,2,gray);text(687,332,'NTC',14);text(1035,332,'GND',14);
+ text(627,390,'Fixer la sonde contre la cellule et l’isoler électriquement.',16);
+ text(627,417,'Ne jamais raccorder l’accu à J10.',17,red,750);
+ rect(36,460,675,258,fog);text(55,483,'J8    /    LED externes   •   JST PH 8 voies, pas 2 mm',19,sea,700);
+ ['Joueur 1','Joueur 2','Joueur 3','Joueur 4','HOME','Accu faible'].forEach((s,i)=>{
+  const y=518+i*28;
+  terminal(70,y,i+1,sea);text(95,y,s,15);text(214,y,'GPIO '+[27,14,23,13,17,19][i],15,ink,650);
+  line([[297,y],[575,y]],sea,2);
+  rect(338,y-8,57,16,white,2,ink);center(367,y,'R',12);
+  rect(451,y-10,81,20,'#d7efe5',6);center(491,y,'+  LED  −',14,sea);
+  dot(575,y,3.8);
+ });
+ line([[575,518],[575,658],[636,658]],gray,2);terminal(636,658,7,gray);center(636,626,'GND',15);
+ text(53,696,'Broche 8 libre. Une résistance en série par LED, à prévoir sur le faisceau.',16,sub);
+ rect(728,460,436,258,fog);
+ text(746,484,'J9    /    moteur facultatif',19,sea,700);
+ text(746,518,'1   Retour commuté par Q3, GPIO4',16);text(746,546,'2   Positif moteur, environ 5 V en marche',16);
+ text(746,575,'Laisser libre, sans cavalier.',17,red,700);
+ text(746,617,'J11    /    USB-C',19,sea,700);
+ text(746,651,'Charge et flash par câble USB de données.',16);
+ text(746,681,'RESET et BOOT restent internes.',16,sub);
+ caution(732,'Câbler hors tension, USB débranché et accu retiré. Contrôler les polarités, les masses et l’absence de court-circuit.');
+ finish('facade','Façade et alimentation','Profil RJ45   •   GPIO18 détecte la présence USB, GPIO36 le signal de charge. La jauge MAX17048 fournit le pourcentage.');
+}
+boardView();buttonView();stickView();serviceView();
+const pick=document.getElementById('pick');
+pick.add(new Option('Toutes les commandes',''));
+for(const c of controls)pick.add(new Option(ports[c.port-1]+'  ·  '+c.name,c.id));
+function highlight(id){
+ pick.value=id;
+ const c=controls.find(t=>t.id===id);
+ document.querySelectorAll('[data-pick]').forEach(g=>{
+  const jack=g.closest('#ensemble') && c && c.ring && byJack[c.jack-12].id===g.dataset.pick;
+  g.classList.toggle('active',Boolean(jack || g.dataset.pick===id));
+ });
+ document.getElementById('route').textContent=c
+  ? c.name+'   →   J'+c.port+' contact '+c.rj+'   →   fil XH '+c.xh+'   /   J'+(31+c.port)+'.'+c.xh+'   /   jack J'+c.jack+(c.ring?' '+c.ring:'')+'   /   '+c.input
+  :'Choisir une commande pour afficher son trajet et son jack équivalent.';
+}
+pick.onchange=()=>highlight(pick.value);
+document.getElementById('pages').onclick=e=>{
+ const g=e.target.closest('[data-pick]');
+ if(g){highlight(g.dataset.pick);document.querySelector('.finder').scrollIntoView({block:'nearest'})}
+};
+highlight('');
+</script>
 </html>
