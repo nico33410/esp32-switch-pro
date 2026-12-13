@@ -4,6 +4,8 @@ Manette Nintendo Switch personnalisée basée sur un ESP32 WROOM. Le firmware ci
 
 ## Câblage de la manette V2
 
+Le [projet d’ensemble KiCad 10](schematic/ProCon-V2.kicad_pro) réunit sur [une feuille A2](schematic/ProCon-V2.pdf) le cœur, la carte de jacks, les six modules et leurs câbles. Les [trois projets de fabrication](schematic/README.md#schémas-et-câblage) restent indépendants.
+
 Le [guide électrique de la V2](schematic/Guide-electrique.pdf) détaille les circuits et leurs choix de conception. Sa [version consultable hors ligne](schematic/Guide-electrique.html) permet de rechercher un composant par repère, référence fabricant ou code JLCPCB.
 
 Ouvrir le [schéma interactif](schematic/wiring_diagram.html) dans un navigateur ou [imprimer les quatre planches A4](schematic/wiring_diagram.pdf). Choisir une commande pour retrouver le port RJ45, le numéro du contact, le fil JST XH, le jack et l’entrée électronique.

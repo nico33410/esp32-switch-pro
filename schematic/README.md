@@ -8,6 +8,12 @@ Le [tableau d’achat consolidé](References-JLCPCB.csv) compte un cœur, une ca
 
 ## Schémas et câblage
 
+[Projet d’ensemble](ProCon-V2.kicad_pro) · [Schéma KiCad](ProCon-V2.kicad_sch) · [Plan A2 en PDF](ProCon-V2.pdf) · [Rapport ERC](ProCon-V2-ERC.rpt)
+
+Dans le projet d’ensemble, A1 représente le cœur, A2 la carte de jacks et M1 à M6 les six exemplaires de l’adaptateur. Sur chaque bloc, J1.2 désigne la broche 2 du connecteur J1 de cette carte. Les fils montrent les liaisons externes. Pour chaque joystick, utiliser une seule entrée à la fois, RJ45 ou jack TRRS.
+
+Ce schéma sert au câblage. Si un brochage change, reporter la modification sur cette feuille et relancer le contrôle électrique. Pour modifier un PCB ou produire les fichiers de fabrication, ouvrir le projet de la carte concernée dans le tableau ci-dessous.
+
 Prototype KiCad 10. Ouvrir le [schéma de câblage interactif](wiring_diagram.html) dans un navigateur ou télécharger le [plan imprimable en quatre pages A4](wiring_diagram.pdf). Les [instructions de remplacement](Guide-modules.pdf) reproduisent les positions de la vue de face. Le fichier [essais-modules.csv](essais-modules.csv) distingue le contrôle des connexions des essais physiques restant à faire.
 
 | Carte | Dimensions | Couches | Quantité | Fichiers |
@@ -47,6 +53,14 @@ Même adaptateur passif, faisceau différent. J5 reçoit le stick droit, J6 le g
 - SW1 et J7 utilisent deux borniers à vis. SW1 reçoit un interrupteur maintenu. Sur J7, contact ouvert au démarrage pour jouer, fermé pour régler. Les poussoirs RESET et BOOT restent internes. J8 conserve les six sorties LED. Monter tout le circuit de vibration, bornier J9 compris, et laisser le moteur externe absent.
 - BT1 reçoit le [support MPD BH-18650-PC](https://www.memoryprotectiondevices.com/datasheets/BH-18650-PC/BH-18650-PC-datasheet.pdf) traversant. **Accu Li-ion 18650 protégé uniquement**, 1S, charge à 4,2 V. Le support ne remplace pas la protection intégrée à la cellule. La V2 ne qualifie pas les accus nus. J10 est désormais réservé à la thermistance 103AT-2 de 10 kΩ, entre 1 et 2, en contact thermique avec la cellule et électriquement isolée. Ne jamais connecter un accu sur J10.
 - Préserver l’espace autour de l’antenne à droite. Vérifier la place du support, l’accès à l’accu et la retenue de la sonde en boîtier. La profondeur supplémentaire par rapport à la proposition initiale dégage le support et les nappes.
+
+## Routage de puissance du cœur
+
+Le [PDF des couches](coeur/couches.pdf) montre les quatre couches de cuivre aux pages 2 à 5. Les pistes sont sur les faces externes. In1.Cu sert de plan de masse et In2.Cu distribue le 3,3 V.
+
+Les grandes sections de CELL+ et SYS atteignent 1 mm quand le dégagement le permet. Les raccordements aux composants restent plus fins localement. Le raccordement 3,3 V du module ESP32 mesure 0,70 mm. Sept vias supplémentaires de perçage 0,30 mm doublent deux raccordements du module (3,3 V et masse), trois transitions SYS et deux transitions de la sortie du convertisseur moteur. Les pistes de données USB conservent leur géométrie.
+
+À 20 °C, avec 35 µm de cuivre externe supposés, la somme des résistances des pistes positives de BT1 à U8 via Q4 et U5 passe d’environ 95 à 70 mΩ. Estimation par tronçon avec 0,493 mΩ par carré, hors composants, contacts, vias et retour de masse. À 1 A constant sur ce trajet, cela représente environ 70 mV de chute. Vérifier au banc la tension aux bornes du module ESP32 et l’échauffement en charge, au démarrage et pendant les transmissions radio. Si un moteur est monté, répéter les mesures avec sa charge réelle.
 
 ## Contrôles et limites
 
