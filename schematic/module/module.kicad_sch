@@ -1,25 +1,779 @@
-(kicad_sch(version 20250114)(generator "eeschema")(uuid "24e7bb0a-3c12-561d-b9a6-8d1efa519294")(paper "A4")(title_block(title "Adaptateur universel")(rev "V2 prototype"))(lib_symbols
-(symbol "Boitier:V2_J1"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -8.890 0)(effects(font(size 1.5 1.5))))(property "Value" "V2_J1"(at 0 -6.350 0)(effects(font(size 1.1 1.1))))(property "Footprint" ""(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "V2_J1_0_1"(rectangle(start -12.7 2.54)(end 12.7 -38.100)(stroke(width 0.254)(type default))(fill(type background))))(symbol "V2_J1_1_1"(pin passive line(at 17.78 0.000 180)(length 5.08)(name "~"(effects(font(size 1.1 1.1))))(number "1"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -5.080 180)(length 5.08)(name "2"(effects(font(size 1.1 1.1))))(number "2"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -10.160 180)(length 5.08)(name "3"(effects(font(size 1.1 1.1))))(number "3"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -15.240 180)(length 5.08)(name "4"(effects(font(size 1.1 1.1))))(number "4"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -20.320 180)(length 5.08)(name "5"(effects(font(size 1.1 1.1))))(number "5"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -25.400 180)(length 5.08)(name "6"(effects(font(size 1.1 1.1))))(number "6"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -30.480 180)(length 5.08)(name "~"(effects(font(size 1.1 1.1))))(number "7"(effects(font(size 1.1 1.1)))))(pin passive line(at 17.78 -35.560 180)(length 5.08)(name "~"(effects(font(size 1.1 1.1))))(number "8"(effects(font(size 1.1 1.1)))))))
-(symbol "Boitier:V2_J2"(pin_names(offset 0.6))(in_bom yes)(on_board yes)(property "Reference" "J"(at 0 -8.890 0)(effects(font(size 1.5 1.5))))(property "Value" "V2_J2"(at 0 -6.350 0)(effects(font(size 1.1 1.1))))(property "Footprint" ""(at 0 0 0)(effects(font(size 1 1))(hide yes)))(symbol "V2_J2_0_1"(rectangle(start -12.7 2.54)(end 12.7 -22.860)(stroke(width 0.254)(type default))(fill(type background))))(symbol "V2_J2_1_1"(pin passive line(at -17.78 0.000 0)(length 5.08)(name "GND"(effects(font(size 1.1 1.1))))(number "1"(effects(font(size 1.1 1.1)))))(pin passive line(at -17.78 -5.080 0)(length 5.08)(name "P2"(effects(font(size 1.1 1.1))))(number "2"(effects(font(size 1.1 1.1)))))(pin passive line(at -17.78 -10.160 0)(length 5.08)(name "P3"(effects(font(size 1.1 1.1))))(number "3"(effects(font(size 1.1 1.1)))))(pin passive line(at -17.78 -15.240 0)(length 5.08)(name "P4"(effects(font(size 1.1 1.1))))(number "4"(effects(font(size 1.1 1.1)))))(pin passive line(at -17.78 -20.320 0)(length 5.08)(name "P5"(effects(font(size 1.1 1.1))))(number "5"(effects(font(size 1.1 1.1))))))))
-(text "PROCON   /   V2     •     Adaptateur universel"(exclude_from_sim no)(at 25 20 0)(effects(font(size 3.8 3.8))(justify left))(uuid "e911667c-71cb-5787-9d74-8b67b65bc56a"))
-(text "Prototype  •  Cordons 8P8C droits uniquement  •  Ne pas relier à Ethernet ou PoE"(exclude_from_sim no)(at 25 29 0)(effects(font(size 1.8 1.8))(justify left))(uuid "0354048b-eb49-56d4-9481-21d76a953e54"))
-(no_connect(at 99.060 58.420)(uuid "fd7c8cbb-d6c3-5467-ad22-c6ba230da473"))
-(no_connect(at 99.060 88.900)(uuid "96f87896-fed6-5792-9170-8d8d402ee9d7"))
-(no_connect(at 99.060 93.980)(uuid "0ca78aee-a4a5-54b7-b5dc-b13e14ed2e8a"))
-(symbol(lib_id "Boitier:V2_J1")(at 81.28 58.420 0)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "074fa664-4c20-46b4-9f2d-000000000002")(property "Reference" "J1"(at 81.28 49.530 0)(effects(font(size 1.5 1.5))))(property "Value" "R-RJ45R08P-A001"(at 81.28 52.070 0)(effects(font(size 1.1 1.1))))(property "Footprint" "ProCon:RJ45_8P8C_P1.27_D0.80_edge"(at 81.28 58.42 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "c6c7a01b-c0df-53f1-bd0a-54b1bfea85e1"))(pin "2"(uuid "5be562a4-723d-5082-981b-52f915b10cb4"))(pin "3"(uuid "f6b199cf-a335-5c6d-9921-56421513d6f6"))(pin "4"(uuid "ca8c077a-b528-5295-803d-9a2a300107d3"))(pin "5"(uuid "e4d8f309-fe21-514d-b209-8b7e8dee3bbe"))(pin "6"(uuid "d4be545e-ce00-59b3-b853-c9beff31417d"))(pin "7"(uuid "69f53339-a376-5844-a1cb-2075dffb4008"))(pin "8"(uuid "95b69826-111d-5312-9e49-6006eaecf1a7"))(instances(project "module"(path "/24e7bb0a-3c12-561d-b9a6-8d1efa519294"(reference "J1")(unit 1)))))
-(symbol(lib_id "Boitier:V2_J2")(at 210.82 63.500 0)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid "6ce7fab0-2fc7-5699-baeb-869777088c09")(property "Reference" "J2"(at 210.82 54.610 0)(effects(font(size 1.5 1.5))))(property "Value" "B5B-XH-A"(at 210.82 57.150 0)(effects(font(size 1.1 1.1))))(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"(at 210.82 63.5 0)(effects(font(size 1 1))(hide yes)))(pin "1"(uuid "c22e80bb-d5dd-5729-9d29-ca195df499fb"))(pin "2"(uuid "8fa72dd4-dd12-5ecf-9cbe-65f73ba1e9cf"))(pin "3"(uuid "c262458d-1953-59b3-a718-c89da107a87d"))(pin "4"(uuid "fdc61b7c-83d3-56a7-a38b-69b44fb8d6bb"))(pin "5"(uuid "6636f379-cfdf-5bc3-83a0-3df26c641803"))(instances(project "module"(path "/24e7bb0a-3c12-561d-b9a6-8d1efa519294"(reference "J2")(unit 1)))))
-(wire(pts(xy 99.060 63.500)(xy 193.040 63.500))(stroke(width 0)(type default))(uuid "ca49b963-396e-5ec1-ba18-35d79acfe9fa"))
-(label "GND"(at 99.060 63.500 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "c9c2c1f2-9824-54ff-98a7-0b911db05a7c"))
-(wire(pts(xy 99.060 68.580)(xy 193.040 68.580))(stroke(width 0)(type default))(uuid "18281418-7cf7-51d0-ac38-c91a6c4a09b4"))
-(label "P2"(at 99.060 68.580 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "f8f82f3e-4a8f-548d-aadd-1f32197aeb2d"))
-(wire(pts(xy 99.060 73.660)(xy 193.040 73.660))(stroke(width 0)(type default))(uuid "4bacafdc-ca75-58ad-9a66-a797a5a6184a"))
-(label "P3"(at 99.060 73.660 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "464798ed-f7d7-5a86-a469-a306849cd698"))
-(wire(pts(xy 99.060 78.740)(xy 193.040 78.740))(stroke(width 0)(type default))(uuid "2656dc13-029b-574a-98d7-aee0c008b065"))
-(label "P4"(at 99.060 78.740 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "2f860720-0143-5888-984f-89cdd05bf4c1"))
-(wire(pts(xy 99.060 83.820)(xy 193.040 83.820))(stroke(width 0)(type default))(uuid "5e5a886e-4e84-5e57-8734-47f64c9e1ec0"))
-(label "P5"(at 99.060 83.820 0)(effects(font(size 1.15 1.15))(justify left bottom))(uuid "753f697e-ae87-53bc-814b-01b9f2c1ea13"))
-(text "Vue de face, sortie de câble en haut. Tous les boutons partagent la masse J2.1."(exclude_from_sim no)(at 32 117 0)(effects(font(size 1.8 1.8))(justify left))(uuid "d7ee3406-2906-57f1-ae2a-b03e64720229"))
-(text "Haut gauche   J2.4     /     Haut droite   J2.3     /     Bas gauche   J2.5     /     Bas droite   J2.2"(exclude_from_sim no)(at 32 127 0)(effects(font(size 1.8 1.8))(justify left))(uuid "53c908d4-2dc0-596d-ba29-243526bc2192"))
-(text "Joystick   J2.1 GND     J2.2 X     J2.3 Y     J2.4 clic     J2.5 alimentation limitée"(exclude_from_sim no)(at 32 137 0)(effects(font(size 1.8 1.8))(justify left))(uuid "99b15642-784d-525c-8e07-9ed762989b53"))
-(text "Les contacts RJ45 1, 7 et 8 sont isolés. Utiliser uniquement avec le brochage V2."(exclude_from_sim no)(at 32 147 0)(effects(font(size 1.8 1.8))(justify left))(uuid "2ab0e699-6de8-575c-9f25-4b4b646567ec"))
-(sheet_instances(path "/"(page "1"))))
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "24e7bb0a-3c12-561d-b9a6-8d1efa519294")
+	(paper "A4")
+	(title_block
+		(title "Adaptateur RJ45 vers XH 5 coudé")
+		(rev "V2 prototype")
+	)
+	(lib_symbols
+		(symbol "Boitier:V2_J1"
+			(pin_names
+				(offset 0.6)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.5 1.5)
+					)
+				)
+			)
+			(property "Value" "V2_J1"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "V2_J1_0_1"
+				(rectangle
+					(start -12.7 2.54)
+					(end 12.7 -38.1)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "V2_J1_1_1"
+				(pin passive line
+					(at 17.78 0 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -5.08 180)
+					(length 5.08)
+					(name "2"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -10.16 180)
+					(length 5.08)
+					(name "3"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -15.24 180)
+					(length 5.08)
+					(name "4"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -20.32 180)
+					(length 5.08)
+					(name "5"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -25.4 180)
+					(length 5.08)
+					(name "6"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -30.48 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -35.56 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Boitier:V2_J2"
+			(pin_names
+				(offset 0.6)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.5 1.5)
+					)
+				)
+			)
+			(property "Value" "V2_J2"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "V2_J2_0_1"
+				(rectangle
+					(start -12.7 2.54)
+					(end 12.7 -22.86)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "V2_J2_1_1"
+				(pin passive line
+					(at -17.78 0 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -5.08 0)
+					(length 5.08)
+					(name "P2"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -10.16 0)
+					(length 5.08)
+					(name "P3"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -15.24 0)
+					(length 5.08)
+					(name "P4"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -20.32 0)
+					(length 5.08)
+					(name "P5"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.1 1.1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Prototype  •  Cordons 8P8C droits uniquement  •  Ne pas relier à Ethernet ou PoE"
+		(exclude_from_sim no)
+		(at 25 29 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "0354048b-eb49-56d4-9481-21d76a953e54")
+	)
+	(text "Les contacts RJ45 1, 7 et 8 sont isolés. Utiliser uniquement avec le brochage V2."
+		(exclude_from_sim no)
+		(at 32 147 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "2ab0e699-6de8-575c-9f25-4b4b646567ec")
+	)
+	(text "Haut gauche   J2.4     /     Haut droite   J2.3     /     Bas gauche   J2.5     /     Bas droite   J2.2"
+		(exclude_from_sim no)
+		(at 32 127 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "53c908d4-2dc0-596d-ba29-243526bc2192")
+	)
+	(text "Joystick   J2.1 GND     J2.2 X     J2.3 Y     J2.4 clic     J2.5 alimentation limitée"
+		(exclude_from_sim no)
+		(at 32 137 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "99b15642-784d-525c-8e07-9ed762989b53")
+	)
+	(text "J2 côté composants, RJ45 en haut    /    De gauche à droite  1, 2, 3, 4, 5. La pastille carrée repère la masse."
+		(exclude_from_sim no)
+		(at 32 117 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "d7ee3406-2906-57f1-ae2a-b03e64720229")
+	)
+	(text "PROCON   /   V2     •     Adaptateur RJ45 vers XH 5 coudé"
+		(exclude_from_sim no)
+		(at 25 20 0)
+		(effects
+			(font
+				(size 3.8 3.8)
+			)
+			(justify left)
+		)
+		(uuid "e911667c-71cb-5787-9d74-8b67b65bc56a")
+	)
+	(no_connect
+		(at 99.06 93.98)
+		(uuid "0ca78aee-a4a5-54b7-b5dc-b13e14ed2e8a")
+	)
+	(no_connect
+		(at 99.06 88.9)
+		(uuid "96f87896-fed6-5792-9170-8d8d402ee9d7")
+	)
+	(no_connect
+		(at 99.06 58.42)
+		(uuid "fd7c8cbb-d6c3-5467-ad22-c6ba230da473")
+	)
+	(wire
+		(pts
+			(xy 99.06 68.58) (xy 193.04 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18281418-7cf7-51d0-ac38-c91a6c4a09b4")
+	)
+	(wire
+		(pts
+			(xy 99.06 78.74) (xy 193.04 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2656dc13-029b-574a-98d7-aee0c008b065")
+	)
+	(wire
+		(pts
+			(xy 99.06 73.66) (xy 193.04 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bacafdc-ca75-58ad-9a66-a797a5a6184a")
+	)
+	(wire
+		(pts
+			(xy 99.06 83.82) (xy 193.04 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e5a886e-4e84-5e57-8734-47f64c9e1ec0")
+	)
+	(wire
+		(pts
+			(xy 99.06 63.5) (xy 193.04 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca49b963-396e-5ec1-ba18-35d79acfe9fa")
+	)
+	(label "P4"
+		(at 99.06 78.74 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f860720-0143-5888-984f-89cdd05bf4c1")
+	)
+	(label "P3"
+		(at 99.06 73.66 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "464798ed-f7d7-5a86-a469-a306849cd698")
+	)
+	(label "P5"
+		(at 99.06 83.82 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "753f697e-ae87-53bc-814b-01b9f2c1ea13")
+	)
+	(label "GND"
+		(at 99.06 63.5 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9c2c1f2-9824-54ff-98a7-0b911db05a7c")
+	)
+	(label "P2"
+		(at 99.06 68.58 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "f8f82f3e-4a8f-548d-aadd-1f32197aeb2d")
+	)
+	(symbol
+		(lib_id "Boitier:V2_J1")
+		(at 81.28 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "074fa664-4c20-46b4-9f2d-000000000002")
+		(property "Reference" "J1"
+			(at 81.28 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+			)
+		)
+		(property "Value" "R-RJ45R08P-A001"
+			(at 81.28 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "ProCon:RJ45_8P8C_P1.27_D0.80_edge"
+			(at 81.28 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6c7a01b-c0df-53f1-bd0a-54b1bfea85e1")
+		)
+		(pin "2"
+			(uuid "5be562a4-723d-5082-981b-52f915b10cb4")
+		)
+		(pin "3"
+			(uuid "f6b199cf-a335-5c6d-9921-56421513d6f6")
+		)
+		(pin "4"
+			(uuid "ca8c077a-b528-5295-803d-9a2a300107d3")
+		)
+		(pin "5"
+			(uuid "e4d8f309-fe21-514d-b209-8b7e8dee3bbe")
+		)
+		(pin "6"
+			(uuid "d4be545e-ce00-59b3-b853-c9beff31417d")
+		)
+		(pin "7"
+			(uuid "69f53339-a376-5844-a1cb-2075dffb4008")
+		)
+		(pin "8"
+			(uuid "95b69826-111d-5312-9e49-6006eaecf1a7")
+		)
+		(instances
+			(project "module"
+				(path "/24e7bb0a-3c12-561d-b9a6-8d1efa519294"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Boitier:V2_J2")
+		(at 210.82 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6ce7fab0-2fc7-5699-baeb-869777088c09")
+		(property "Reference" "J2"
+			(at 210.82 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+			)
+		)
+		(property "Value" "S5B-XH-A"
+			(at 210.82 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal"
+			(at 210.82 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 210.82 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c22e80bb-d5dd-5729-9d29-ca195df499fb")
+		)
+		(pin "2"
+			(uuid "8fa72dd4-dd12-5ecf-9cbe-65f73ba1e9cf")
+		)
+		(pin "3"
+			(uuid "c262458d-1953-59b3-a718-c89da107a87d")
+		)
+		(pin "4"
+			(uuid "fdc61b7c-83d3-56a7-a38b-69b44fb8d6bb")
+		)
+		(pin "5"
+			(uuid "6636f379-cfdf-5bc3-83a0-3df26c641803")
+		)
+		(instances
+			(project "module"
+				(path "/24e7bb0a-3c12-561d-b9a6-8d1efa519294"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+(text "J1    /    CORDON DROIT"(exclude_from_sim no)(at 81.000 43.000 0)(effects(font(size 1.8 1.8)))(uuid "3f09089a-67ba-5b70-bf64-b3f29ee74b59"))
+(text "J2    /    SORTIE À 90°"(exclude_from_sim no)(at 210.000 43.000 0)(effects(font(size 1.8 1.8)))(uuid "e4e21369-e9c6-55e7-8ba7-fb8840982d51"))
+(text "RJ 2     •     Masse commune     •     XH 1"(exclude_from_sim no)(at 146.050 61.450 0)(effects(font(size 1.32 1.32)))(uuid "2789f94a-8e49-5a6b-abd6-26afcea86b10"))
+(text "RJ 3     •     Bas droite    /    Axe X     •     XH 2"(exclude_from_sim no)(at 146.050 66.530 0)(effects(font(size 1.32 1.32)))(uuid "fa1eeced-f9ab-5745-8c71-6299d7c592fa"))
+(text "RJ 4     •     Haut droite    /    Axe Y     •     XH 3"(exclude_from_sim no)(at 146.050 71.610 0)(effects(font(size 1.32 1.32)))(uuid "d0c880bf-706c-530f-abe1-3a6ca6971d2e"))
+(text "RJ 5     •     Haut gauche    /    Clic     •     XH 4"(exclude_from_sim no)(at 146.050 76.690 0)(effects(font(size 1.32 1.32)))(uuid "79111c3c-ab3b-52e3-ad62-db124aeede8b"))
+(text "RJ 6     •     Bas gauche    /    Alimentation     •     XH 5"(exclude_from_sim no)(at 146.050 81.770 0)(effects(font(size 1.32 1.32)))(uuid "c7455773-0b10-5c0a-86af-97424a7205ed"))
+(text "J1 à J4 du cœur    /    Poussoirs NO entre J2.1 et le fil choisi. Aucune alimentation sur ces quatre ports."(exclude_from_sim no)(at 32.000 158.000 0)(effects(font(size 1.8 1.8))(justify left))(uuid "f99b5310-2dbd-55ac-a3d1-d913dc45cf7c"))
+(text "J5 et J6 du cœur    /    Clic entre J2.1 et J2.4. Alimentation J2.5 limitée par 100 Ω sur le cœur."(exclude_from_sim no)(at 32.000 167.000 0)(effects(font(size 1.8 1.8))(justify left))(uuid "08afa2d4-4f44-5b30-877c-e863b5397a91"))
+)

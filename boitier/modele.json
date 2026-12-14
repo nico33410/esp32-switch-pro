@@ -1,0 +1,1680 @@
+[
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Hauteur",
+   "expression": "58 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Appui",
+   "expression": "10 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Ecart",
+   "expression": "22 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Carte",
+   "expression": "1.6 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "AxeJack",
+   "expression": "3 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "PassageJack",
+   "expression": "9 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "AvantTrou",
+   "expression": "2.55 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "BordAntenne",
+   "expression": "14 mm"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Coque",
+   "operation": "new",
+   "corner": [
+    -12,
+    -169.8,
+    0
+   ],
+   "length": "225 + BordAntenne",
+   "width": 172.6,
+   "height": "Hauteur",
+   "body_name": "Socle"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Quatre angles Socle",
+   "body": "Socle",
+   "edges": [
+    [
+     -12,
+     -169.8,
+     25
+    ],
+    [
+     227,
+     -169.8,
+     25
+    ],
+    [
+     -12,
+     2.8,
+     25
+    ],
+    [
+     227,
+     2.8,
+     25
+    ]
+   ],
+   "radius": 6
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Arrondi du fond",
+   "body": "Socle",
+   "edges": [
+    [
+     105,
+     2.8,
+     0
+    ]
+   ],
+   "radius": 1.5
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Cavite interieure",
+   "operation": "cut",
+   "corner": [
+    -9,
+    -166.8,
+    3
+   ],
+   "length": "219 + BordAntenne",
+   "width": 167.6,
+   "height": "Hauteur",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Rayons internes",
+   "body": "Socle",
+   "edges": [
+    [
+     -9,
+     -166.8,
+     25
+    ],
+    [
+     224,
+     -166.8,
+     25
+    ],
+    [
+     -9,
+     0.8,
+     25
+    ],
+    [
+     224,
+     0.8,
+     25
+    ]
+   ],
+   "radius": 3
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Pilier 1",
+   "operation": "join",
+   "corner": [
+    -10.5,
+    -18,
+    3
+   ],
+   "length": 7,
+   "width": 18.8,
+   "height": "Hauteur - 3",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Pilier 2",
+   "operation": "join",
+   "corner": [
+    "204.5 + BordAntenne",
+    -18,
+    3
+   ],
+   "length": 7,
+   "width": 18.8,
+   "height": "Hauteur - 3",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Pilier 3",
+   "operation": "join",
+   "corner": [
+    -10.5,
+    -155,
+    3
+   ],
+   "length": 7,
+   "width": 10,
+   "height": "Hauteur - 3",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Pilier 4",
+   "operation": "join",
+   "corner": [
+    "204.5 + BordAntenne",
+    -155,
+    3
+   ],
+   "length": 7,
+   "width": 10,
+   "height": "Hauteur - 3",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage couvercle 1",
+   "operation": "cut",
+   "base": [
+    -7,
+    -13,
+    "Hauteur - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12,
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage couvercle 2",
+   "operation": "cut",
+   "base": [
+    "208 + BordAntenne",
+    -13,
+    "Hauteur - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12,
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage couvercle 3",
+   "operation": "cut",
+   "base": [
+    -7,
+    -150,
+    "Hauteur - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12,
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage couvercle 4",
+   "operation": "cut",
+   "base": [
+    "208 + BordAntenne",
+    -150,
+    "Hauteur - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12,
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H1",
+   "operation": "join",
+   "base": [
+    5,
+    -12,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H1",
+   "operation": "cut",
+   "base": [
+    5,
+    -12,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H2",
+   "operation": "join",
+   "base": [
+    205,
+    -12,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H2",
+   "operation": "cut",
+   "base": [
+    205,
+    -12,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H3",
+   "operation": "join",
+   "base": [
+    205,
+    -66,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H3",
+   "operation": "cut",
+   "base": [
+    205,
+    -66,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H4",
+   "operation": "join",
+   "base": [
+    5,
+    -66,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H4",
+   "operation": "cut",
+   "base": [
+    5,
+    -66,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H5",
+   "operation": "join",
+   "base": [
+    5,
+    -152,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H5",
+   "operation": "cut",
+   "base": [
+    5,
+    -152,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui H6",
+   "operation": "join",
+   "base": [
+    205,
+    -152,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Taraudage H6",
+   "operation": "cut",
+   "base": [
+    205,
+    -152,
+    2
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui",
+   "axis": "Z",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "name": "Renfort H1",
+   "base": [
+    5,
+    -25,
+    3
+   ],
+   "radius": 4.8,
+   "top_radius": 3.2,
+   "height": 3,
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Colonne jacks H1",
+   "base": [
+    5,
+    -25,
+    6
+   ],
+   "diameter": 6.4,
+   "height": "Appui + Carte + Ecart - 6",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis jacks H1",
+   "base": [
+    5,
+    -25,
+    "Appui + Carte + Ecart - 9"
+   ],
+   "diameter": "AvantTrou",
+   "height": 10,
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "name": "Renfort H2",
+   "base": [
+    205,
+    -25,
+    3
+   ],
+   "radius": 4.8,
+   "top_radius": 3.2,
+   "height": 3,
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Colonne jacks H2",
+   "base": [
+    205,
+    -25,
+    6
+   ],
+   "diameter": 6.4,
+   "height": "Appui + Carte + Ecart - 6",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis jacks H2",
+   "base": [
+    205,
+    -25,
+    "Appui + Carte + Ecart - 9"
+   ],
+   "diameter": "AvantTrou",
+   "height": 10,
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "name": "Renfort H3",
+   "base": [
+    205,
+    -54,
+    3
+   ],
+   "radius": 4.8,
+   "top_radius": 3.2,
+   "height": 3,
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Colonne jacks H3",
+   "base": [
+    205,
+    -54,
+    6
+   ],
+   "diameter": 6.4,
+   "height": "Appui + Carte + Ecart - 6",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis jacks H3",
+   "base": [
+    205,
+    -54,
+    "Appui + Carte + Ecart - 9"
+   ],
+   "diameter": "AvantTrou",
+   "height": 10,
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cone",
+  "params": {
+   "name": "Renfort H4",
+   "base": [
+    5,
+    -54,
+    3
+   ],
+   "radius": 4.8,
+   "top_radius": 3.2,
+   "height": 3,
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Colonne jacks H4",
+   "base": [
+    5,
+    -54,
+    6
+   ],
+   "diameter": 6.4,
+   "height": "Appui + Carte + Ecart - 6",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis jacks H4",
+   "base": [
+    5,
+    -54,
+    "Appui + Carte + Ecart - 9"
+   ],
+   "diameter": "AvantTrou",
+   "height": 10,
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "USB-C J11",
+   "operation": "cut",
+   "corner": [
+    102,
+    -171,
+    "Appui + Carte - 3.4"
+   ],
+   "length": 16,
+   "width": 6,
+   "height": 10,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins USB-C",
+   "body": "Socle",
+   "edges": [
+    [
+     102,
+     -168.3,
+     8.2
+    ],
+    [
+     102,
+     -168.3,
+     18.2
+    ],
+    [
+     118,
+     -168.3,
+     8.2
+    ],
+    [
+     118,
+     -168.3,
+     18.2
+    ]
+   ],
+   "radius": 2
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J1",
+   "operation": "cut",
+   "corner": [
+    11,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J1",
+   "body": "Socle",
+   "edges": [
+    [
+     11,
+     1.8,
+     10
+    ],
+    [
+     11,
+     1.8,
+     26
+    ],
+    [
+     29,
+     1.8,
+     10
+    ],
+    [
+     29,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J2",
+   "operation": "cut",
+   "corner": [
+    45,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J2",
+   "body": "Socle",
+   "edges": [
+    [
+     45,
+     1.8,
+     10
+    ],
+    [
+     45,
+     1.8,
+     26
+    ],
+    [
+     63,
+     1.8,
+     10
+    ],
+    [
+     63,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J3",
+   "operation": "cut",
+   "corner": [
+    79,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J3",
+   "body": "Socle",
+   "edges": [
+    [
+     79,
+     1.8,
+     10
+    ],
+    [
+     79,
+     1.8,
+     26
+    ],
+    [
+     97,
+     1.8,
+     10
+    ],
+    [
+     97,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J4",
+   "operation": "cut",
+   "corner": [
+    113,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J4",
+   "body": "Socle",
+   "edges": [
+    [
+     113,
+     1.8,
+     10
+    ],
+    [
+     113,
+     1.8,
+     26
+    ],
+    [
+     131,
+     1.8,
+     10
+    ],
+    [
+     131,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J5",
+   "operation": "cut",
+   "corner": [
+    147,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J5",
+   "body": "Socle",
+   "edges": [
+    [
+     147,
+     1.8,
+     10
+    ],
+    [
+     147,
+     1.8,
+     26
+    ],
+    [
+     165,
+     1.8,
+     10
+    ],
+    [
+     165,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Fenetre RJ45 J6",
+   "operation": "cut",
+   "corner": [
+    181,
+    0,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 4,
+   "height": 16,
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins J6",
+   "body": "Socle",
+   "edges": [
+    [
+     181,
+     1.8,
+     10
+    ],
+    [
+     181,
+     1.8,
+     26
+    ],
+    [
+     199,
+     1.8,
+     10
+    ],
+    [
+     199,
+     1.8,
+     26
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J12 TS",
+   "operation": "cut",
+   "base": [
+    9.05,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J13 TS",
+   "operation": "cut",
+   "base": [
+    19.15,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J14 TS",
+   "operation": "cut",
+   "base": [
+    29.25,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J15 TS",
+   "operation": "cut",
+   "base": [
+    39.35,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J16 TS",
+   "operation": "cut",
+   "base": [
+    49.45,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J17 TS",
+   "operation": "cut",
+   "base": [
+    59.55,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J18 TS",
+   "operation": "cut",
+   "base": [
+    69.65,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J19 TS",
+   "operation": "cut",
+   "base": [
+    79.75,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J20 TS",
+   "operation": "cut",
+   "base": [
+    89.85,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J21 TS",
+   "operation": "cut",
+   "base": [
+    99.95,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J22 TS",
+   "operation": "cut",
+   "base": [
+    110.05,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J23 TS",
+   "operation": "cut",
+   "base": [
+    120.15,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J24 TS",
+   "operation": "cut",
+   "base": [
+    130.25,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J25 TS",
+   "operation": "cut",
+   "base": [
+    140.35,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J26 TS",
+   "operation": "cut",
+   "base": [
+    150.45,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J27 TS",
+   "operation": "cut",
+   "base": [
+    160.55,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J28 TS",
+   "operation": "cut",
+   "base": [
+    170.65,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J29 TS",
+   "operation": "cut",
+   "base": [
+    180.75,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J30 TRRS",
+   "operation": "cut",
+   "base": [
+    190.85,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Jack J31 TRRS",
+   "operation": "cut",
+   "base": [
+    200.95,
+    0,
+    "Appui + 2 * Carte + Ecart + AxeJack"
+   ],
+   "diameter": "PassageJack",
+   "height": 4,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Dessus",
+   "operation": "new",
+   "corner": [
+    -12,
+    -169.8,
+    "Hauteur"
+   ],
+   "length": "225 + BordAntenne",
+   "width": 172.6,
+   "height": 3.2,
+   "body_name": "Couvercle"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Quatre angles Couvercle",
+   "body": "Couvercle",
+   "edges": [
+    [
+     -12,
+     -169.8,
+     59
+    ],
+    [
+     227,
+     -169.8,
+     59
+    ],
+    [
+     -12,
+     2.8,
+     59
+    ],
+    [
+     227,
+     2.8,
+     59
+    ]
+   ],
+   "radius": 6
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Arrondi du dessus",
+   "body": "Couvercle",
+   "edges": [
+    [
+     105,
+     2.8,
+     61.2
+    ]
+   ],
+   "radius": 2
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis de fermeture 1",
+   "operation": "cut",
+   "base": [
+    -7,
+    -13,
+    "Hauteur - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6,
+   "axis": "Z",
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis de fermeture 2",
+   "operation": "cut",
+   "base": [
+    "208 + BordAntenne",
+    -13,
+    "Hauteur - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6,
+   "axis": "Z",
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis de fermeture 3",
+   "operation": "cut",
+   "base": [
+    -7,
+    -150,
+    "Hauteur - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6,
+   "axis": "Z",
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis de fermeture 4",
+   "operation": "cut",
+   "base": [
+    "208 + BordAntenne",
+    -150,
+    "Hauteur - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6,
+   "axis": "Z",
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Raidisseur 27",
+   "operation": "join",
+   "corner": [
+    4,
+    -27,
+    "Hauteur - 3"
+   ],
+   "length": "193 + BordAntenne",
+   "width": 2.4,
+   "height": 3,
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Raidisseur 119",
+   "operation": "join",
+   "corner": [
+    4,
+    -119,
+    "Hauteur - 3"
+   ],
+   "length": "193 + BordAntenne",
+   "width": 2.4,
+   "height": 3,
+   "targets": [
+    "Couvercle"
+   ]
+  }
+ }
+]

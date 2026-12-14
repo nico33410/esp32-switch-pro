@@ -1,0 +1,117 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Plaque de test",
+   "corner": [
+    -50,
+    -17,
+    0
+   ],
+   "length": 100,
+   "width": 34,
+   "height": 2,
+   "operation": "new",
+   "body_name": "Gabarit"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Coins du gabarit",
+   "body": "Gabarit",
+   "edges": [
+    [
+     -50,
+     -17,
+     1
+    ],
+    [
+     -50,
+     17,
+     1
+    ],
+    [
+     50,
+     -17,
+     1
+    ],
+    [
+     50,
+     17,
+     1
+    ]
+   ],
+   "radius": 4
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Essai 24",
+   "operation": "cut",
+   "targets": [
+    "Gabarit"
+   ],
+   "base": [
+    -33,
+    0,
+    -1
+   ],
+   "diameter": 24,
+   "height": 4
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Essai 24.2",
+   "operation": "cut",
+   "targets": [
+    "Gabarit"
+   ],
+   "base": [
+    0,
+    0,
+    -1
+   ],
+   "diameter": 24.2,
+   "height": 4
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Essai 24.4",
+   "operation": "cut",
+   "targets": [
+    "Gabarit"
+   ],
+   "base": [
+    33,
+    0,
+    -1
+   ],
+   "diameter": 24.4,
+   "height": 4
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Repere cote 24",
+   "corner": [
+    -51,
+    -3,
+    -1
+   ],
+   "length": 4,
+   "width": 6,
+   "height": 4,
+   "operation": "cut",
+   "targets": [
+    "Gabarit"
+   ]
+  }
+ }
+]

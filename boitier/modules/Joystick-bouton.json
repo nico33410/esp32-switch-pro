@@ -1,0 +1,667 @@
+[
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Paroi",
+   "expression": "41.8 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "PercageBouton",
+   "expression": "24.2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "EpaisseurClips",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "AvantTrou",
+   "expression": "2.55 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "Appui",
+   "expression": "7 mm"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Enveloppe",
+   "corner": [
+    -42.5,
+    -42.5,
+    0
+   ],
+   "length": 85,
+   "width": 85,
+   "height": "Paroi",
+   "operation": "new",
+   "body_name": "Socle"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Angles exterieurs",
+   "body": "Socle",
+   "edges": [
+    [
+     -42.5,
+     -42.5,
+     25
+    ],
+    [
+     -42.5,
+     42.5,
+     25
+    ],
+    [
+     42.5,
+     -42.5,
+     25
+    ],
+    [
+     42.5,
+     42.5,
+     25
+    ]
+   ],
+   "radius": 7
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Bord au sol",
+   "body": "Socle",
+   "edges": [
+    [
+     0,
+     -42.5,
+     0
+    ]
+   ],
+   "radius": 1.5
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Cavite",
+   "corner": [
+    -39.5,
+    -39.5,
+    3
+   ],
+   "length": 79,
+   "width": 79,
+   "height": "Paroi",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Angles interieurs",
+   "body": "Socle",
+   "edges": [
+    [
+     -39.5,
+     -39.5,
+     25
+    ],
+    [
+     -39.5,
+     39.5,
+     25
+    ],
+    [
+     39.5,
+     -39.5,
+     25
+    ],
+    [
+     39.5,
+     39.5,
+     25
+    ]
+   ],
+   "radius": 4
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Pilier 1",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -37,
+    -37,
+    3
+   ],
+   "diameter": 8.4,
+   "height": "Paroi - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Avant trou 1",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -37,
+    -37,
+    "Paroi - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Pilier 2",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -37,
+    37,
+    3
+   ],
+   "diameter": 8.4,
+   "height": "Paroi - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Avant trou 2",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -37,
+    37,
+    "Paroi - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Pilier 3",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    37,
+    -37,
+    3
+   ],
+   "diameter": 8.4,
+   "height": "Paroi - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Avant trou 3",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    37,
+    -37,
+    "Paroi - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Pilier 4",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    37,
+    37,
+    3
+   ],
+   "diameter": 8.4,
+   "height": "Paroi - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Avant trou 4",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    37,
+    37,
+    "Paroi - 11"
+   ],
+   "diameter": "AvantTrou",
+   "height": 12
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui carte H1",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    15,
+    28.5,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis carte H1",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    15,
+    28.5,
+    1.5
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Appui carte H2",
+   "operation": "join",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -15,
+    28.5,
+    3
+   ],
+   "diameter": 7,
+   "height": "Appui - 3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Vis carte H2",
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ],
+   "base": [
+    -15,
+    28.5,
+    1.5
+   ],
+   "diameter": "AvantTrou",
+   "height": "Appui"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Port RJ45 J1",
+   "corner": [
+    -9,
+    38.5,
+    "Appui"
+   ],
+   "length": 18,
+   "width": 6,
+   "height": 16,
+   "operation": "cut",
+   "targets": [
+    "Socle"
+   ]
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Rayons RJ45",
+   "body": "Socle",
+   "edges": [
+    [
+     -9,
+     41,
+     7
+    ],
+    [
+     -9,
+     41,
+     23
+    ],
+    [
+     9,
+     41,
+     7
+    ],
+    [
+     9,
+     41,
+     23
+    ]
+   ],
+   "radius": 1
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "name": "Couvercle",
+   "corner": [
+    -42.5,
+    -42.5,
+    "Paroi"
+   ],
+   "length": 85,
+   "width": 85,
+   "height": 3.2,
+   "operation": "new",
+   "body_name": "Couvercle-JB"
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Angles couvercle",
+   "body": "Couvercle-JB",
+   "edges": [
+    [
+     -42.5,
+     -42.5,
+     42.8
+    ],
+    [
+     -42.5,
+     42.5,
+     42.8
+    ],
+    [
+     42.5,
+     -42.5,
+     42.8
+    ],
+    [
+     42.5,
+     42.5,
+     42.8
+    ]
+   ],
+   "radius": 7
+  }
+ },
+ {
+  "command": "solid.fillet",
+  "params": {
+   "name": "Bord de contact",
+   "body": "Couvercle-JB",
+   "edges": [
+    [
+     0,
+     -42.5,
+     45.0
+    ]
+   ],
+   "radius": 2
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fermeture M3 1",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    -37,
+    -37,
+    "Paroi - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fermeture M3 2",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    -37,
+    37,
+    "Paroi - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fermeture M3 3",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    37,
+    -37,
+    "Paroi - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fermeture M3 4",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    37,
+    37,
+    "Paroi - 1"
+   ],
+   "diameter": 3.5,
+   "height": 6
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "OuvertureStick",
+   "expression": "41 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "EntraxeStick",
+   "expression": "32.5 mm"
+  }
+ },
+ {
+  "command": "parameters.add",
+  "params": {
+   "name": "VisStick",
+   "expression": "2.5 mm"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Poussoir clic",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    24,
+    20,
+    "Paroi - 1"
+   ],
+   "diameter": "PercageBouton",
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Portee des clips clic",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    24,
+    20,
+    "Paroi - 1"
+   ],
+   "diameter": 32,
+   "height": "4.2 - EpaisseurClips"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Soufflet",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    -11,
+    -6,
+    "Paroi - 1"
+   ],
+   "diameter": "OuvertureStick",
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fixation joystick 1",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    "-11 - EntraxeStick / 2",
+    "-6 - EntraxeStick / 2",
+    "Paroi - 1"
+   ],
+   "diameter": "VisStick",
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fixation joystick 2",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    "-11 - EntraxeStick / 2",
+    "-6 + EntraxeStick / 2",
+    "Paroi - 1"
+   ],
+   "diameter": "VisStick",
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fixation joystick 3",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    "-11 + EntraxeStick / 2",
+    "-6 - EntraxeStick / 2",
+    "Paroi - 1"
+   ],
+   "diameter": "VisStick",
+   "height": 6
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "name": "Fixation joystick 4",
+   "operation": "cut",
+   "targets": [
+    "Couvercle-JB"
+   ],
+   "base": [
+    "-11 + EntraxeStick / 2",
+    "-6 + EntraxeStick / 2",
+    "Paroi - 1"
+   ],
+   "diameter": "VisStick",
+   "height": 6
+  }
+ }
+]

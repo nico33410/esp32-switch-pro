@@ -8,7 +8,7 @@ Le [projet d’ensemble KiCad 10](schematic/ProCon-V2.kicad_pro) réunit sur [un
 
 Le [guide électrique de la V2](schematic/Guide-electrique.pdf) détaille les circuits et leurs choix de conception. Sa [version consultable hors ligne](schematic/Guide-electrique.html) permet de rechercher un composant par repère, référence fabricant ou code JLCPCB.
 
-Ouvrir le [schéma interactif](schematic/wiring_diagram.html) dans un navigateur ou [imprimer les quatre planches A4](schematic/wiring_diagram.pdf). Choisir une commande pour retrouver le port RJ45, le numéro du contact, le fil JST XH, le jack et l’entrée électronique.
+Ouvrir le [schéma interactif](schematic/wiring_diagram.html) dans un navigateur ou [imprimer les cinq planches A4](schematic/wiring_diagram.pdf). Choisir une commande pour retrouver le port RJ45, le numéro du contact, le fil JST XH, le jack et l’entrée électronique.
 
 La [carte modulaire](schematic/README.md) utilise le profil RJ45. J10 reçoit la sonde de température. L’accu protégé va dans BT1. Le pourcentage vient du MAX17048 et GPIO36 indique l’état de charge.
 

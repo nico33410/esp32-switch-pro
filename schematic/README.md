@@ -4,7 +4,7 @@
 
 Le [guide électrique en PDF](Guide-electrique.pdf) et sa [version HTML avec recherche](Guide-electrique.html) expliquent les chemins d’alimentation, la charge de la 18650, les protections, le flash USB, les entrées de la manette et la communication Bluetooth. Les pages 12 à 17 couvrent l’assemblage, les essais et les références JLCPCB.
 
-Le [tableau d’achat consolidé](References-JLCPCB.csv) compte un cœur, une carte de jacks et six modules. Les codes proposés pour les deux JST restent à confirmer. Pour le devis, utiliser les BOM et CPL séparés de chaque carte.
+Le [tableau d’achat consolidé](References-JLCPCB.csv) compte un cœur, une carte de jacks et six modules. Les deux codes proposés hors BOM restent à confirmer. Les douze embases XH des cartes cœur et jacks sont verticales. Les six embases XH des modules sont coudées. Pour le devis, utiliser les BOM et CPL séparés de chaque carte.
 
 ## Schémas et câblage
 
@@ -14,7 +14,7 @@ Dans le projet d’ensemble, A1 représente le cœur, A2 la carte de jacks et M1
 
 Ce schéma sert au câblage. Si un brochage change, reporter la modification sur cette feuille et relancer le contrôle électrique. Pour modifier un PCB ou produire les fichiers de fabrication, ouvrir le projet de la carte concernée dans le tableau ci-dessous.
 
-Prototype KiCad 10. Ouvrir le [schéma de câblage interactif](wiring_diagram.html) dans un navigateur ou télécharger le [plan imprimable en quatre pages A4](wiring_diagram.pdf). Les [instructions de remplacement](Guide-modules.pdf) reproduisent les positions de la vue de face. Le fichier [essais-modules.csv](essais-modules.csv) distingue le contrôle des connexions des essais physiques restant à faire.
+Prototype KiCad 10. Ouvrir le [schéma de câblage interactif](wiring_diagram.html) dans un navigateur ou télécharger le [plan imprimable en cinq pages A4](wiring_diagram.pdf). La [fiche de remplacement A4](Guide-modules.pdf) regroupe les quatre dispositions, le brochage des joysticks et la correspondance des fils. La planche 5 du [schéma interactif](wiring_diagram.html#adaptateur) montre où trouver la broche 1. Le fichier [essais-modules.csv](essais-modules.csv) distingue le contrôle des connexions des essais physiques restant à faire.
 
 | Carte | Dimensions | Couches | Quantité | Fichiers |
 |---|---|---:|---:|---|
@@ -23,6 +23,12 @@ Prototype KiCad 10. Ouvrir le [schéma de câblage interactif](wiring_diagram.ht
 | Adaptateur de boîtier | 40 × 36 mm | 2 | 6 + éventuellement 1 de secours | [Projet](module/module.kicad_pro) · [Schéma](module/schema.pdf) · [PCB](module/module.kicad_pcb) · [Couches](module/couches.pdf) |
 
 Le cœur seul accepte les commandes RJ45. Les protections ESD des jacks se trouvent sur la carte supérieure. La résistance aux décharges électrostatiques sur les RJ45, notamment sans la carte supérieure, reste à qualifier. Les composants et rapports V2 priment sur les anciens visuels de principe.
+
+## Adaptateur RJ45 et boîtiers de 45 mm
+
+Le [socle commun de 85 × 85 mm](../boitier/modules/README.md) utilise le PCB 40 × 36 mm avec J2 **S5B-XH-A** coudé à 90° ([C20089284](https://jlcpcb.com/partdetail/JST-S5B_XHA/C20089284)). Sa fiche se branche par le bord opposé au RJ45. L’empreinte et le routage ont changé. Ne pas monter cette embase sur un ancien adaptateur prévu pour le B5B vertical. Les cinq fonctions et les faisceaux sont conservés.
+
+Pour contrôler l’assemblage, placer le RJ45 vers le bas comme sur le [plan d’implantation](module/implantation.png). J2 se lit de gauche à droite 5, 4, 3, 2, 1. La pastille carrée à droite est la masse. Sur la manette en position d’utilisation, câble vers le haut, J2 se lit de gauche à droite 1 à 5. Contrôler le repère 1 de la fiche et la continuité avant branchement. Le CPL utilise les origines KiCad des composants. Vérifier la rotation et le centrage dans l’aperçu du fabricant.
 
 ## Un seul câblage pour les quatre modules de boutons
 
@@ -48,7 +54,7 @@ Même adaptateur passif, faisceau différent. J5 reçoit le stick droit, J6 le g
 
 ## Assemblage du cœur
 
-- Superposer les deux cartes côté composants vers le haut, bords avant alignés. Fixations communes Ø3,2 mm aux coordonnées (5,25), (205,25), (5,54) et (205,54) en mm depuis le coin supérieur gauche. Deux points supplémentaires sur la base à (5,152) et (205,152). Valider l’épaisseur des entretoises avec les RJ45, les soudures et le passage des fiches. Le pas des jacks est de 10,1 mm. Essayer deux fiches voisines du modèle retenu.
+- [Boîtier monobloc](../boitier/README.md) avec ouverture par le dessus. Les six perçages Ø 3,2 mm du cœur sont à X = 5 et 205 mm, Y = 12, 66 et 152 mm. Les quatre colonnes de la carte jacks traversent le cœur par des découpes de 7,6 × 9,6 mm sur Edge.Cuts, à X = 5 et 205 mm, Y = 24 et 53 mm. Vérifier les quatre fraisages fermés dans le Gerber de contour. Il reste 1,2 mm de PCB entre les découpes et le bord latéral. Les jacks se vissent à Y = 25 et 54 mm. Superposer les cartes composants vers le haut, bords avant alignés. Le pas des jacks est de 10,1 mm. Essayer deux fiches voisines du modèle retenu.
 - Relier J32 à J37 de chaque carte au même numéro sur l’autre par six câbles JST XH 5 broches 2,50 mm, contacts 1 à 1. Les cordons passent derrière la carte supérieure. Contrôler le sens des fils au multimètre. Les groupes sont dans l’ordre J1 à J6.
 - SW1 et J7 utilisent deux borniers à vis. SW1 reçoit un interrupteur maintenu. Sur J7, contact ouvert au démarrage pour jouer, fermé pour régler. Les poussoirs RESET et BOOT restent internes. J8 conserve les six sorties LED. Monter tout le circuit de vibration, bornier J9 compris, et laisser le moteur externe absent.
 - BT1 reçoit le [support MPD BH-18650-PC](https://www.memoryprotectiondevices.com/datasheets/BH-18650-PC/BH-18650-PC-datasheet.pdf) traversant. **Accu Li-ion 18650 protégé uniquement**, 1S, charge à 4,2 V. Le support ne remplace pas la protection intégrée à la cellule. La V2 ne qualifie pas les accus nus. J10 est désormais réservé à la thermistance 103AT-2 de 10 kΩ, entre 1 et 2, en contact thermique avec la cellule et électriquement isolée. Ne jamais connecter un accu sur J10.

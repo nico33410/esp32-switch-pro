@@ -31,10 +31,10 @@ g[data-pick]:hover>rect{stroke:#f79b00;stroke-width:3}
  .active>rect,g[data-pick]:hover>rect{stroke:none}
 }
 </style>
-<header><nav><strong>PROCON &nbsp; / &nbsp; V2</strong><a href="#ensemble">Cartes</a><a href="#boutons">Boutons</a><a href="#sticks">Joysticks</a><a href="#facade">Façade et LED</a><button type="button" onclick="window.print()">Imprimer</button></nav></header>
+<header><nav><strong>PROCON &nbsp; / &nbsp; V2</strong><a href="#ensemble">Cartes</a><a href="#boutons">Boutons</a><a href="#sticks">Joysticks</a><a href="#facade">Façade et LED</a><a href="#adaptateur">Brochage</a><button type="button" onclick="window.print()">Imprimer</button></nav></header>
 <div class="finder"><label for="pick">Suivre un fil</label><select id="pick"></select><output id="route" for="pick" aria-live="polite"></output></div>
 <main id="pages"></main>
-<noscript>Le plan interactif nécessite JavaScript. <a href="wiring_diagram.pdf">Ouvrir les quatre planches PDF</a></noscript>
+<noscript>Le plan interactif nécessite JavaScript. <a href="wiring_diagram.pdf">Ouvrir les cinq planches PDF</a></noscript>
 <script>
 'use strict';
 const ink='#112f40',sub='#486371',sea='#006c64',gray='#50616b',white='#ffffff',fog='#f1f6f7',mint='#e0f5ef',amber='#fff0d6',red='#a33621';
@@ -62,7 +62,7 @@ function pickStart(c){art+='<g data-pick="'+c.id+'">'}
 function endGroup(){art+='</g>'}
 function start(page,title,subtitle){
  art='';text(36,30,'PROCON    /    V2      •      CÂBLAGE',16,sea,750);
- text(1164,30,'0'+page+'   /   04      •      PROFIL RJ45',15,sub,650,'end');
+ text(1164,30,'0'+page+'   /   05      •      PROFIL RJ45',15,sub,650,'end');
  text(36,76,title,34,ink,740);text(36,114,subtitle,18,sub);
 }
 function finish(id,caption,note){
@@ -231,7 +231,46 @@ function serviceView(){
  caution(732,'Câbler hors tension, USB débranché et accu retiré. Contrôler les polarités, les masses et l’absence de court-circuit.');
  finish('facade','Façade et alimentation','Profil RJ45   •   GPIO18 détecte la présence USB, GPIO36 le signal de charge. La jauge MAX17048 fournit le pourcentage.');
 }
-boardView();buttonView();stickView();serviceView();
+function adapterView(){
+ start(5,'Repérer les broches du module RJ45','Vue côté composants, cordon en haut. Les numéros désignent les contacts électriques, indépendamment de la couleur des fils.');
+ rect(36,146,416,404,fog);
+ center(244,173,'VERS LE CŒUR',16,sea,750);
+ rect(89,225,310,280,'#14665f',12);
+ rect(220,190,48,44,gray,4);
+ rect(177,218,134,144,ink,6);
+ center(244,268,'J1',24,white);
+ center(244,301,'RJ45',18,white);
+ for(const x of [128,360]){dot(x,303,16,white);dot(x,303,11,gray)}
+ center(244,389,'J2   /   JST XH 5 coudé',17,white);
+ rect(120,414,248,99,white,6);
+ for(let i=0;i<5;i++){
+  const x=148+48*i;
+  line([[x,452],[x,538]],colors[i],5);
+  if(i===0){rect(x-14,427,28,28,gray,1);center(x,441,1,16,white,700)}
+  else terminal(x,441,i+1,colors[i]);
+ }
+ rect(473,146,691,404,fog);
+ text(493,172,'Même numéro JST aux deux extrémités',20,sea,740);
+ const cols=[535,675,806,944,1091];
+ ['XH cœur','RJ45 cœur','RJ45 module','XH module','Fonction'].forEach((v,i)=>center(cols[i],222,v,15,ink,700));
+ for(let i=0;i<5;i++){
+  const y=261+44*i;
+  line([[cols[0],y],[cols[3],y]],colors[i],3);
+  [i+1,i+2,i+2,i+1].forEach((v,j)=>terminal(cols[j],y,v,colors[i]));
+  center(cols[4],y,['Masse','Signal 2','Signal 3','Signal 4','Signal 5'][i],16,ink,650)
+ }
+ text(495,482,'J32 à J37 sont en parallèle des ports J1 à J6 du cœur, dans cet ordre.',16);
+ text(495,517,'Le cordon RJ45 droit relie chaque contact au même numéro.',16);
+ text(36,585,'La pastille carrée repère la masse. Sur le plan KiCad avec RJ45 en bas, elle est à droite.',19,ink,680);
+ rect(36,613,552,94,fog);rect(606,613,558,94,fog);
+ text(54,638,'BOUTONS    /    J1 à J4',16,sea,750);
+ text(54,670,'Fil 1 commun. En haut 4 et 3, en bas 5 et 2.',17);
+ text(624,638,'JOYSTICKS    /    J5 et J6',16,sea,750);
+ text(624,670,'1 masse   •   2 X   •   3 Y   •   4 clic   •   5 alimentation',17);
+ caution(728,'Permuter uniquement les boîtiers de même famille, manette éteinte. Les contacts RJ45 1, 7 et 8 sont inutilisés.');
+ finish('adaptateur','Brochage RJ45 et XH','Contrôler la continuité hors tension. Ne jamais brancher sur Ethernet ou PoE.');
+}
+boardView();buttonView();stickView();serviceView();adapterView();
 const pick=document.getElementById('pick');
 pick.add(new Option('Toutes les commandes',''));
 for(const c of controls)pick.add(new Option(ports[c.port-1]+'  ·  '+c.name,c.id));

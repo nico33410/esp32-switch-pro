@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "V2 prototype"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -662,13 +662,18 @@
       {
         "filename": "module.kicad_sch",
         "name": "module",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "24e7bb0a-3c12-561d-b9a6-8d1efa519294"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "24e7bb0a-3c12-561d-b9a6-8d1efa519294",
+      "module"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
